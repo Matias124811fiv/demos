@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Clientes | MR Abogados</title>
+  <meta name="theme-color" content="#0a1828" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gradient:   linear-gradient(135deg, #0d2b4e 0%, #1a6080 45%, #c8882a 100%);
+      --gold:       #c8882a;
+      --gold-light: #e8a840;
+      --navy:       #0a1828;
+      --white:      #ffffff;
+      --bg:         #ffffff;
+      --bg2:        #f4f6f9;
+      --bg3:        #eaecf0;
+      --text:       #0a1828;
+      --text-dim:   rgba(10,24,40,0.55);
+      --border:     rgba(200,136,42,0.22);
+      --border-light: rgba(10,24,40,0.09);
+      --green:      #1f9d6b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg2); color: var(--text); }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light); box-shadow: 0 2px 20px rgba(10,24,40,0.07);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .nav-logo-text {
+      font-size: 1.65rem; font-weight: 900; letter-spacing: -1px;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-right { display: flex; align-items: center; gap: 1.4rem; }
+    .nav-right a { color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-right a:hover { color: var(--gold); }
+    .nav-avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--gradient);
+      display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.9rem;
+    }
+
+    /* LABELS */
+    .label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.6rem; display: block;
+    }
+    .gradient-bar { height: 4px; background: var(--gradient); }
+
+    /* GREETING */
+    .portal-head { padding: 7rem 6% 2rem; }
+    .portal-head h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 900; letter-spacing: -1px; }
+    .portal-head h1 span {
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .portal-head p { color: var(--text-dim); margin-top: 0.5rem; font-size: 0.97rem; }
+
+    .layout { padding: 0 6% 5rem; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.6rem; align-items: start; }
+
+    .card {
+      background: var(--bg); border: 1px solid var(--border-light);
+      border-radius: 14px; box-shadow: 0 4px 20px rgba(10,24,40,0.07); padding: 1.8rem;
+    }
+    .card-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+    .card-title h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+    .card-title a { font-size: 0.82rem; color: var(--gold); text-decoration: none; font-weight: 600; }
+
+    /* STAT TILES */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.6rem; }
+    .tile { background: var(--bg); border: 1px solid var(--border-light); border-radius: 14px; padding: 1.4rem; box-shadow: 0 4px 20px rgba(10,24,40,0.05); }
+    .tile-num {
+      font-size: 1.9rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .tile-label { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+    /* CASE LIST */
+    .case { border: 1px solid var(--border-light); border-radius: 12px; padding: 1.3rem; margin-bottom: 1rem; transition: border-color 0.25s, box-shadow 0.25s; cursor: pointer; }
+    .case:hover { border-color: var(--border); box-shadow: 0 8px 26px rgba(200,136,42,0.10); }
+    .case:last-child { margin-bottom: 0; }
+    .case-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .case-name { font-size: 1.02rem; font-weight: 700; }
+    .case-id { font-size: 0.76rem; color: var(--text-dim); margin-top: 0.1rem; }
+    .badge { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 100px; white-space: nowrap; }
+    .badge.activo { background: rgba(31,157,107,0.12); color: var(--green); }
+    .badge.espera { background: rgba(200,136,42,0.14); color: var(--gold); }
+    .badge.cerrado { background: rgba(10,24,40,0.08); color: var(--text-dim); }
+
+    /* PROGRESS */
+    .progress-track { height: 7px; background: var(--bg3); border-radius: 100px; overflow: hidden; margin-bottom: 0.6rem; }
+    .progress-fill { height: 100%; background: var(--gradient); border-radius: 100px; transition: width 0.6s; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-dim); }
+    .progress-meta strong { color: var(--text); }
+
+    /* TIMELINE (expandable) */
+    .timeline { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border-light); display: none; }
+    .case.open .timeline { display: block; }
+    .tl-item { display: flex; gap: 0.9rem; padding-bottom: 1rem; position: relative; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--border-light); background: var(--bg3); }
+    .tl-item.done .tl-dot { background: var(--gradient); box-shadow: 0 0 0 2px var(--gold); }
+    .tl-item.current .tl-dot { background: var(--gold); box-shadow: 0 0 0 3px rgba(200,136,42,0.25); }
+    .tl-line { position: absolute; left: 6px; top: 17px; bottom: 0; width: 2px; background: var(--border-light); }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-text strong { font-size: 0.9rem; font-weight: 600; display: block; }
+    .tl-text span { font-size: 0.78rem; color: var(--text-dim); }
+
+    /* SIDEBAR */
+    .side-card { margin-bottom: 1.6rem; }
+    .appt { display: flex; gap: 1rem; align-items: center; padding: 1rem; background: var(--bg2); border-radius: 10px; margin-bottom: 0.8rem; }
+    .appt:last-child { margin-bottom: 0; }
+    .appt-date { text-align: center; flex-shrink: 0; width: 52px; }
+    .appt-date .ad-day { font-size: 1.4rem; font-weight: 900; line-height: 1; background: linear-gradient(90deg, var(--gold-light), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .appt-date .ad-mon { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+    .appt-info strong { font-size: 0.9rem; font-weight: 600; display: block; }
+    .appt-info span { font-size: 0.78rem; color: var(--text-dim); }
+
+    /* DOCS */
+    .doc { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border-light); }
+    .doc:last-child { border-bottom: none; }
+    .doc-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--bg2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .doc-info { flex: 1; }
+    .doc-info strong { font-size: 0.87rem; font-weight: 600; display: block; }
+    .doc-info span { font-size: 0.75rem; color: var(--text-dim); }
+    .doc-dl { color: var(--gold); text-decoration: none; font-size: 1.1rem; }
+
+    /* MESSAGES */
+    .msg { padding: 0.9rem 1rem; border-radius: 10px; margin-bottom: 0.8rem; font-size: 0.88rem; line-height: 1.6; }
+    .msg.them { background: var(--bg2); }
+    .msg.me { background: rgba(200,136,42,0.10); margin-left: 1.5rem; }
+    .msg .who { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); margin-bottom: 0.25rem; display: block; }
+    .msg-box { display: flex; gap: 0.6rem; margin-top: 1rem; }
+    .msg-box input { flex: 1; padding: 0.75rem 1rem; background: var(--bg2); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.88rem; transition: border-color 0.2s; }
+    .msg-box input:focus { outline: none; border-color: var(--gold); }
+    .msg-send { padding: 0.75rem 1.3rem; background: var(--gradient); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+    .msg-send:hover { opacity: 0.88; }
+
+    footer { background: var(--navy); color: rgba(255,255,255,0.55); padding: 2.5rem 6%; text-align: center; font-size: 0.85rem; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    /* SCROLL REVEAL */
+    .reveal       { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in-view { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-right.in-view { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.10s; }
+    .reveal-d2 { transition-delay: 0.20s; }
+    .reveal-d3 { transition-delay: 0.30s; }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .tiles { grid-template-columns: 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo"><span class="nav-logo-text">MR Abogados</span></a>
+    <div class="nav-right">
+      <a href="index.html">Inicio</a>
+      <a href="reservas.html">Reservar consulta</a>
+      <div class="nav-avatar">MG</div>
+    </div>
+  </nav>
+
+  <div class="portal-head reveal">
+    <span class="label">Portal de clientes</span>
+    <h1>Hola, <span>Martín González</span></h1>
+    <p>Acá podés seguir el estado de tus casos, ver documentos y comunicarte con tu abogado.</p>
+  </div>
+
+  <div class="layout">
+    <!-- MAIN COLUMN -->
+    <div>
+      <div class="tiles reveal reveal-d1">
+        <div class="tile"><div class="tile-num">2</div><div class="tile-label">Casos activos</div></div>
+        <div class="tile"><div class="tile-num">5</div><div class="tile-label">Documentos</div></div>
+        <div class="tile"><div class="tile-num">1</div><div class="tile-label">Turno próximo</div></div>
+      </div>
+
+      <div class="card reveal reveal-d2" style="margin-bottom:1.6rem;">
+        <div class="card-title"><h2>Tus casos</h2><a href="#">Ver historial</a></div>
+
+        <!-- CASE 1 -->
+        <div class="case open" onclick="toggleCase(this)">
+          <div class="case-top">
+            <div><div class="case-name">Sucesión — Inmueble familiar</div><div class="case-id">Expediente N° 4821/2026 · Juzgado Civil N°34</div></div>
+            <span class="badge activo">En curso</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+          <div class="progress-meta"><span>Etapa: <strong>Declaratoria de herederos</strong></span><span>65%</span></div>
+
+          <div class="timeline">
+            <div class="tl-item done"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Apertura del expediente</strong><span>12 Feb 2026 · completado</span></div></div>
+            <div class="tl-item done"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Presentación de documentación</strong><span>28 Feb 2026 · completado</span></div></div>
+            <div class="tl-item current"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Declaratoria de herederos</strong><span>En trámite · esperando resolución del juzgado</span></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Inscripción del bien</strong><span>Pendiente</span></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-text"><strong>Cierre del caso</strong><span>Pendiente</span></div></div>
+          </div>
+        </div>
+
+        <!-- CASE 2 -->
+        <div class="case" onclick="toggleCase(this)">
+          <div class="case-top">
+            <div><div class="case-name">Reclamo laboral — Despido</div><div class="case-id">Expediente N° 5103/2026 · SECLO</div></div>
+            <span class="badge espera">En espera</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:30%"></div></div>
+          <div class="progress-meta"><span>Etapa: <strong>Audiencia de conciliación</strong></span><span>30%</span></div>
+
+          <div class="timeline">
+            <div class="tl-item done"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Consulta inicial y análisis</strong><span>05 May 2026 · completado</span></div></div>
+            <div class="tl-item current"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Audiencia de conciliación (SECLO)</strong><span>Agendada para 14 Jul 2026</span></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-text"><strong>Demanda judicial (si no hay acuerdo)</strong><span>Pendiente</span></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-text"><strong>Resolución</strong><span>Pendiente</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="card reveal reveal-d1">
+        <div class="card-title"><h2>Mensajes con tu abogado</h2></div>
+        <div id="msgs">
+          <div class="msg them"><span class="who">Dra. Laura Fernández</span>Hola Martín, ya presentamos la documentación de la sucesión. Estamos a la espera de que el juzgado dicte la declaratoria de herederos. Te aviso apenas haya novedades.</div>
+          <div class="msg me"><span class="who">Vos</span>Perfecto, muchas gracias. ¿Necesitan algo más de mi parte por ahora?</div>
+          <div class="msg them"><span class="who">Dra. Laura Fernández</span>Por el momento no, está todo en orden. Te mantengo al tanto.</div>
+        </div>
+        <div class="msg-box">
+          <input type="text" id="msg-input" placeholder="Escribí un mensaje..." onkeydown="if(event.key==='Enter')sendMsg()" />
+          <button class="msg-send" onclick="sendMsg()">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <div class="card side-card reveal-right">
+        <div class="card-title"><h2>Próximos turnos</h2></div>
+        <div class="appt">
+          <div class="appt-date"><div class="ad-day">14</div><div class="ad-mon">Jul</div></div>
+          <div class="appt-info"><strong>Audiencia de conciliación</strong><span>10:00 hs · SECLO · presencial</span></div>
+        </div>
+        <div class="appt">
+          <div class="appt-date"><div class="ad-day">22</div><div class="ad-mon">Jul</div></div>
+          <div class="appt-info"><strong>Reunión de seguimiento</strong><span>16:00 hs · videollamada</span></div>
+        </div>
+      </div>
+
+      <div class="card side-card reveal-right reveal-d1">
+        <div class="card-title"><h2>Documentos</h2><a href="#">Ver todos</a></div>
+        <div class="doc"><div class="doc-icon">📄</div><div class="doc-info"><strong>Poder general judicial.pdf</strong><span>Firmado · 12 Feb 2026</span></div><a href="#" class="doc-dl" onclick="return demo(event)">⬇</a></div>
+        <div class="doc"><div class="doc-icon">📄</div><div class="doc-info"><strong>Declaratoria - escrito.pdf</strong><span>Presentado · 28 Feb 2026</span></div><a href="#" class="doc-dl" onclick="return demo(event)">⬇</a></div>
+        <div class="doc"><div class="doc-icon">📋</div><div class="doc-info"><strong>Telegrama de despido.pdf</strong><span>Adjuntado · 05 May 2026</span></div><a href="#" class="doc-dl" onclick="return demo(event)">⬇</a></div>
+        <div class="doc"><div class="doc-icon">📊</div><div class="doc-info"><strong>Liquidación final.xlsx</strong><span>Borrador · 10 May 2026</span></div><a href="#" class="doc-dl" onclick="return demo(event)">⬇</a></div>
+      </div>
+
+      <div class="card reveal-right reveal-d2">
+        <div class="card-title"><h2>Estado de cuenta</h2></div>
+        <div class="appt" style="background:rgba(31,157,107,0.08);">
+          <div class="appt-date" style="width:auto;font-size:1.3rem;">✓</div>
+          <div class="appt-info"><strong>Honorarios al día</strong><span>Próximo vencimiento: 01 Ago 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 MR Abogados · Portal de clientes · <a href="index.html">Volver al inicio</a>
+  </footer>
+
+  <script>
+    (function () {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal, .reveal-right').forEach(el => obs.observe(el));
+    })();
+
+    function toggleCase(el) { el.classList.toggle('open'); }
+
+    function sendMsg() {
+      const input = document.getElementById('msg-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const wrap = document.getElementById('msgs');
+      const m = document.createElement('div');
+      m.className = 'msg me';
+      m.innerHTML = '<span class="who">Vos</span>' + txt.replace(/</g,'&lt;');
+      wrap.appendChild(m);
+      input.value = '';
+      m.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(() => {
+        const r = document.createElement('div');
+        r.className = 'msg them';
+        r.innerHTML = '<span class="who">Dra. Laura Fernández</span>Recibido, Martín. Lo reviso y te respondo a la brevedad.';
+        wrap.appendChild(r);
+        r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 1100);
+    }
+
+    function demo(e) { e.preventDefault(); alert('Demo: aquí se descargaría el documento.'); return false; }
+  </script>
+
+  <a href="../" aria-label="Volver al portafolio de MattDesigns" style="position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.9);color:#fff;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)">← MattDesigns</a>
+</body>
+</html>

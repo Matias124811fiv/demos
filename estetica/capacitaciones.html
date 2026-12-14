@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitaciones One to One | Dra. Valentina Ríos | Buenos Aires</title>
+    <meta name="description" content="Capacitaciones One to One en medicina estética con la Dra. Valentina Ríos. Formación personalizada en Botox, rellenos, rinomodelación y más. Buenos Aires.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mattdesigns.com/estetica/capacitaciones.html">
+    <meta property="og:title" content="Capacitaciones One to One | Dra. Valentina Ríos">
+    <meta property="og:description" content="Capacitaciones personalizadas en medicina estética con la Dra. Valentina Ríos.">
+    <meta property="og:image" content="https://mattdesigns.com/estetica/assets/doctor.svg">
+    <meta property="og:locale" content="es_AR">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream:      #EBE7DF;
+            --off-white:  #F5F2EC;
+            --forest:     #3A5440;
+            --sage:       #8B9E7A;
+            --beige:      #D4CCBF;
+            --dark:       #242420;
+            --gold:       #B5A48A;
+            --gold-warm:  #C9993A;
+            --mint:       #6DCBBF;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+        /* ── NAV ─────────────────────────────────────────── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.4rem 4rem;
+            background: rgba(235,231,223,0.93);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(58,84,64,0.12);
+        }
+
+        .nav-logo img { height: 54px; display: block; }
+
+        .nav-links { display: flex; align-items: center; gap: 2.8rem; list-style: none; }
+
+        .nav-links a {
+            font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+            text-decoration: none; color: var(--dark); opacity: 0.65; transition: opacity 0.25s;
+        }
+        .nav-links a:hover { opacity: 1; }
+
+        .nav-portal {
+            background: var(--forest); color: var(--cream) !important;
+            padding: 0.55rem 1.5rem; border-radius: 1px; opacity: 1 !important;
+        }
+
+        /* ── HAMBURGER ───────────────────────────────────── */
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--forest); transition: all 0.3s; }
+        .mobile-menu { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 500; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a { font-size: 1.5rem; font-family: 'Cormorant Garamond', serif; font-weight: 300; color: var(--forest); text-decoration: none; }
+        .mobile-menu .mobile-portal { font-size: 0.8rem; font-family: 'Jost', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; background: var(--forest); color: var(--cream); padding: 0.9rem 2.5rem; border-radius: 1px; margin-top: 1rem; }
+        .mobile-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 1.8rem; background: none; border: none; color: var(--forest); cursor: pointer; line-height: 1; }
+
+        /* ── HERO ─────────────────────────────────────────── */
+        .page-hero-wrap { position: relative; overflow: hidden; background: var(--cream); }
+
+        .page-hero {
+            padding: 10rem 4rem 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-label {
+            font-size: 0.62rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--sage);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            font-weight: 300; color: var(--forest); line-height: 1.1;
+        }
+
+        .hero-sub {
+            font-size: 0.88rem; color: var(--dark); opacity: 0.55; line-height: 1.8; max-width: 520px;
+        }
+
+        .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+        .btn-solid {
+            display: inline-block; padding: 0.95rem 2.5rem; background: var(--forest); color: var(--cream);
+            text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+            font-family: 'Jost', sans-serif; font-weight: 400; transition: background 0.3s;
+        }
+        .btn-solid:hover { background: var(--dark); }
+
+        /* Deco circles */
+        .trt-circle { position: absolute; border-radius: 50%; border: 4px solid var(--forest); pointer-events: none; }
+        .trt-circle-1 { width: 420px; height: 420px; top: 50%; right: -140px; transform: translateY(-50%); border-color: var(--gold-warm); opacity: 0.2; }
+        .trt-circle-2 { width: 240px; height: 240px; top: 50%; right: 130px; transform: translateY(-70%); border-color: var(--mint); opacity: 0.25; }
+        .trt-circle-3 { width: 110px; height: 110px; top: 68%; right: 270px; border-color: var(--forest); opacity: 0.15; }
+
+        /* ── INTRO ────────────────────────────────────────── */
+        .intro-sec {
+            background: var(--forest);
+            padding: 5rem 4rem;
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .intro-sec p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 300; font-style: italic;
+            line-height: 1.6; max-width: 800px; margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .intro-sec span { color: var(--sage); font-style: normal; }
+
+        /* ── CARDS ────────────────────────────────────────── */
+        .cards-sec {
+            padding: 6rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cards-header { margin-bottom: 3.5rem; }
+
+        .sec-label {
+            font-size: 0.65rem; letter-spacing: 0.45em; text-transform: uppercase;
+            color: var(--sage); margin-bottom: 0.9rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+
+        .sec-label::before {
+            content: ''; display: inline-block; width: 7px; height: 7px;
+            border-radius: 50%; background: var(--gold-warm); flex-shrink: 0;
+        }
+
+        .sec-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 300; color: var(--forest); line-height: 1.15;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cap-card {
+            background: var(--off-white);
+            padding: 2.5rem 2rem;
+            border-top: 3px solid var(--beige);
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+
+        .cap-card:nth-child(1) { border-top-color: var(--mint); }
+        .cap-card:nth-child(2) { border-top-color: var(--gold-warm); }
+        .cap-card:nth-child(3) { border-top-color: #9E8FCA; }
+        .cap-card:nth-child(4) { border-top-color: #D4877A; }
+        .cap-card:nth-child(5) { border-top-color: var(--sage); }
+        .cap-card:nth-child(6) { border-top-color: var(--forest); }
+
+        .cap-icon { display: none; }
+
+        .cap-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem; font-weight: 400; color: var(--forest);
+        }
+
+        .cap-desc { font-size: 0.85rem; color: var(--dark); opacity: 0.6; line-height: 1.75; }
+
+        /* ── CTA ──────────────────────────────────────────── */
+        .cta-sec {
+            background: var(--off-white);
+            padding: 6rem 4rem;
+            text-align: center;
+        }
+
+        .cta-sec .sec-label { justify-content: center; }
+        .cta-sec .sec-label::before { background: var(--mint); }
+
+        .cta-sec .sec-title { margin-bottom: 1.2rem; }
+
+        .cta-sec p {
+            font-size: 0.9rem; color: var(--dark); opacity: 0.55;
+            line-height: 1.85; max-width: 480px; margin: 0 auto 2.5rem;
+        }
+
+        /* ── FOOTER ──────────────────────────────────────── */
+        footer {
+            background: var(--dark); padding: 2.5rem 4rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+            letter-spacing: 0.15em; color: var(--cream); opacity: 0.35; text-transform: uppercase;
+        }
+
+        .footer-copy { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--cream); opacity: 0.25; text-transform: uppercase; }
+
+        .footer-ig {
+            display: flex; align-items: center; gap: 0.5rem; text-decoration: none;
+            font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--cream); opacity: 0.35; transition: opacity 0.25s;
+        }
+        .footer-ig:hover { opacity: 0.75; }
+
+        /* ── WHATSAPP FLOAT ──────────────────────────────── */
+        .wa-float {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: #25D366; color: #fff; text-decoration: none;
+            font-family: 'Jost', sans-serif; font-size: 0.75rem;
+            letter-spacing: 0.08em; font-weight: 500;
+            padding: 0.75rem 1.5rem; border-radius: 50px;
+            box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .wa-float:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+
+        @media (max-width: 1024px) {
+            nav { padding: 1.2rem 2.5rem; }
+            .page-hero { padding: 9rem 2.5rem 4rem; }
+            .cards-sec { padding: 5rem 2.5rem; }
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .intro-sec, .cta-sec { padding: 4.5rem 2.5rem; }
+            footer { padding: 2rem 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .trt-circle { display: none; }
+            footer { flex-direction: column; gap: 1.2rem; text-align: center; padding: 2rem; }
+        }
+
+        @media (max-width: 560px) {
+            .page-hero { padding: 8rem 1.5rem 3.5rem; }
+            .cards-sec { padding: 4rem 1.5rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .intro-sec, .cta-sec { padding: 4rem 1.5rem; }
+            .hero-cta { flex-direction: column; }
+            .btn-solid { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════ -->
+<nav>
+    <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="Dra. Valentina Ríos - Medicina Estética Buenos Aires">
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="tratamientos.html">Tratamientos</a></li>
+        <li><a href="capacitaciones.html" style="opacity:1; color:var(--forest);">Capacitaciones</a></li>
+        <li><a href="index.html#sobre-mi">La Doctora</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+        <li><a href="login.html" class="nav-portal">Portal Clientes</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menú" onclick="document.getElementById('mobile-menu-c').classList.add('open')">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu-c">
+    <button class="mobile-close" onclick="document.getElementById('mobile-menu-c').classList.remove('open')">&times;</button>
+    <a href="index.html">Inicio</a>
+    <a href="tratamientos.html">Tratamientos</a>
+    <a href="capacitaciones.html">Capacitaciones</a>
+    <a href="index.html#sobre-mi">La Doctora</a>
+    <a href="index.html#contacto">Contacto</a>
+    <a href="login.html" class="mobile-portal">Portal Clientes</a>
+</div>
+
+<!-- ══ HERO ═════════════════════════════════════════════ -->
+<div class="page-hero-wrap">
+    <div class="page-hero">
+        <p class="hero-label">Dra. Valentina Ríos</p>
+        <h1 class="hero-title">Capacitaciones<br>One to One</h1>
+        <p class="hero-sub">Formación personalizada en medicina estética con la Dra. Valentina Ríos. Aprendé las técnicas más avanzadas del mercado, de manera individual y adaptada a tu nivel.</p>
+        <div class="hero-cta">
+            <a href="https://wa.me/541155550198?text=Hola!%20Quiero%20hacer%20una%20consulta%20en%20Lumen%20Est%C3%A9tica.%20%C2%A1Gracias!" target="_blank" rel="noopener" class="btn-solid">Consultar por WhatsApp</a>
+        </div>
+    </div>
+    <div class="trt-circle trt-circle-1"></div>
+    <div class="trt-circle trt-circle-2"></div>
+    <div class="trt-circle trt-circle-3"></div>
+</div>
+
+<!-- ══ INTRO ═════════════════════════════════════════════ -->
+<div class="intro-sec">
+    <p>"La mejor forma de aprender medicina estética es <span>de uno a uno</span>, con un profesional que ya recorrió el camino."</p>
+</div>
+
+<!-- ══ CARDS ═════════════════════════════════════════════ -->
+<div style="background: var(--cream);">
+<div class="cards-sec">
+    <div class="cards-header">
+        <p class="sec-label">Lo que vas a aprender</p>
+        <h2 class="sec-title">Técnicas que hacemos<br>juntos, en vivo</h2>
+    </div>
+    <div class="cards-grid">
+        <div class="cap-card">
+            <div class="cap-icon">💉</div>
+            <p class="cap-title">Toxina Botulínica</p>
+            <p class="cap-desc">Técnica de aplicación, puntos de infiltración, dosis, corrección de asimetrías y manejo de complicaciones.</p>
+        </div>
+        <div class="cap-card">
+            <div class="cap-icon">✨</div>
+            <p class="cap-title">Rellenos y Labios</p>
+            <p class="cap-desc">Técnicas de relleno con ácido hialurónico: proyección labial, Rinolips, contorno y volumen natural.</p>
+        </div>
+        <div class="cap-card">
+            <div class="cap-icon">👃</div>
+            <p class="cap-title">Rinomodelación</p>
+            <p class="cap-desc">Corrección de nariz sin cirugía: técnica de infiltración, puntos clave y resultado armónico con el resto del rostro.</p>
+        </div>
+        <div class="cap-card">
+            <div class="cap-icon">⚡</div>
+            <p class="cap-title">Endolift</p>
+            <p class="cap-desc">Lifting con láser de fibra óptica: protocolo completo, zonas de tratamiento y seguimiento post procedimiento.</p>
+        </div>
+        <div class="cap-card">
+            <div class="cap-icon">🌿</div>
+            <p class="cap-title">HarmonyCa & Bioestimuladores</p>
+            <p class="cap-desc">Aplicación de hidroxiapatita cálcica y otros bioestimuladores para mejorar calidad de piel y volumen.</p>
+        </div>
+        <div class="cap-card">
+            <div class="cap-icon">🎯</div>
+            <p class="cap-title">Full Face & Armonización</p>
+            <p class="cap-desc">Planificación integral del rostro: análisis de proporciones, orden de procedimientos y resultados sinérgicos.</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- ══ CTA ═══════════════════════════════════════════════ -->
+<div class="cta-sec">
+    <p class="sec-label">Capacitaciones One to One</p>
+    <h2 class="sec-title">¿Querés capacitarte<br>con la Dra. Ríos?</h2>
+    <p>Escribinos por WhatsApp y te contamos disponibilidad, modalidad y todo lo que necesitás saber para empezar tu formación.</p>
+    <a href="https://wa.me/541155550198?text=Hola!%20Quiero%20hacer%20una%20consulta%20en%20Lumen%20Est%C3%A9tica.%20%C2%A1Gracias!" target="_blank" rel="noopener" class="btn-solid">Consultar por WhatsApp</a>
+</div>
+
+<!-- ══ WHATSAPP FLOAT ════════════════════════════════════ -->
+<a href="https://wa.me/541155550198?text=Hola!%20Quiero%20hacer%20una%20consulta%20en%20Lumen%20Est%C3%A9tica.%20%C2%A1Gracias!" target="_blank" rel="noopener" class="wa-float">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Escribir por WhatsApp
+</a>
+
+<!-- ══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+    <span class="footer-brand">Dra. Valentina Ríos</span>
+    <span class="footer-copy">© 2026 · Medicina Estética</span>
+    <a href="https://www.instagram.com/lumen.estetica/" target="_blank" rel="noopener" class="footer-ig">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+        Instagram
+    </a>
+</footer>
+
+<script>history.scrollRestoration = 'manual'; window.scrollTo(0, 0);</script>
+
+<!-- ══ DEMO BADGE / PORTAFOLIO ═══════════════════════════ -->
+<a href="../" aria-label="Volver al portafolio de MattDesigns" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(31,42,34,.9);color:#EBE7DF;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)">← MattDesigns</a>
+</body>
+</html>

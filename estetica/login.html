@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingresar — Dra. Valentina Ríos</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://mattdesigns.com/estetica/login.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --gray-50: #F7F6F3;
+    --gray-100: #EDEBE4;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --white: #FFFFFF;
+    --radius-sm: 8px;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  .login-wrap {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-left {
+    background: var(--teal-800);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-left::before {
+    content: '';
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    bottom: -120px; right: -100px;
+    animation: floatA 9s ease-in-out infinite;
+  }
+
+  .login-left::after {
+    content: '';
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    top: -60px; left: -60px;
+    animation: floatB 12s ease-in-out infinite;
+  }
+
+  @keyframes floatA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(-18px, -22px) scale(1.03); }
+    66%       { transform: translate(14px, -10px) scale(0.97); }
+  }
+
+  @keyframes floatB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    40%       { transform: translate(20px, 16px) scale(1.04); }
+    75%       { transform: translate(-10px, 24px) scale(0.96); }
+  }
+
+  .login-brand {
+    display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+
+  .login-brand-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-400);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .login-brand-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .login-headline {
+    position: relative; z-index: 1;
+  }
+
+  .login-headline h1 {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    color: var(--white);
+    line-height: 1.2;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .login-headline p {
+    color: var(--teal-100);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.7;
+  }
+
+  .login-stats {
+    display: flex; gap: 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .login-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .login-stat-label {
+    font-size: 12px;
+    color: var(--teal-100);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  .login-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: var(--white);
+  }
+
+  .login-form-wrap {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .login-form-wrap h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+    color: var(--gray-800);
+  }
+
+  .login-form-wrap > p {
+    color: var(--gray-600);
+    font-size: 14px;
+    margin-bottom: 2rem;
+  }
+
+  .field-group { margin-bottom: 1.2rem; }
+
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+
+  .field-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+
+  .field-group input:focus {
+    border-color: var(--teal-400);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--teal-600);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--teal-800); }
+  .btn-primary:active { transform: scale(0.99); }
+
+  .login-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 1.5rem;
+  }
+
+  .demo-credentials {
+    margin-top: 1rem;
+    padding: 12px 14px;
+    border: 1px dashed rgba(29,158,117,0.45);
+    background: rgba(29,158,117,0.06);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--gray-600);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .demo-credentials strong { color: var(--gray-800); font-weight: 500; }
+
+  .demo-credentials-title {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-800);
+    margin-bottom: 2px;
+  }
+
+  .demo-credentials-note { color: var(--gray-400); font-size: 11px; margin-top: 2px; }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    font-size: 13px;
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover { color: var(--gray-800); }
+
+  .error-msg {
+    font-size: 13px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-bottom: 1rem;
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .login-wrap { grid-template-columns: 1fr; }
+    .login-left { display: none; }
+    .login-right {
+      padding: 2.5rem 1.5rem;
+      align-items: flex-start;
+      padding-top: 3.5rem;
+    }
+    .login-form-wrap { max-width: 100%; }
+    .login-form-wrap h2 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-brand-icon">✦</div>
+      <span class="login-brand-name">Dra. Valentina Ríos</span>
+    </div>
+    <div class="login-headline">
+      <h1>Tu estética,<br><em>siempre a mano.</em></h1>
+      <p>Accedé a tus tratamientos, historial estético y próximas citas desde cualquier lugar, en cualquier momento.</p>
+    </div>
+    <div class="login-stats">
+      <div>
+        <div class="login-stat-num">87</div>
+        <div class="login-stat-label">Reseñas 5 estrellas</div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <a href="index.html" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al sitio
+      </a>
+      <h2>Bienvenido/a</h2>
+      <p>Ingresá con tus datos de acceso al portal</p>
+      <div id="error-msg" class="error-msg">Email o contraseña incorrectos.</div>
+      <div class="field-group">
+        <label for="inp-user">Email</label>
+        <input type="email" id="inp-user" placeholder="demo@mattdesigns.com" autocomplete="username">
+      </div>
+      <div class="field-group">
+        <label for="inp-pass">Contraseña</label>
+        <input type="password" id="inp-pass" placeholder="Tu contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Ingresar al portal</button>
+      <p class="login-hint">¿Problemas para acceder? Contactanos al 11 5555-0198</p>
+      <div class="demo-credentials">
+        <span class="demo-credentials-title">Acceso de demostración</span>
+        <span><strong>Email:</strong> demo@mattdesigns.com</span>
+        <span><strong>Contraseña:</strong> demostracion</span>
+        <span class="demo-credentials-note">También se acepta “Demostracion”, “demostración” y “Demostración”.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEMO_EMAIL = 'demo@mattdesigns.com';
+  const DEMO_PASSWORDS = ['demostracion', 'Demostracion', 'demostración', 'Demostración'];
+
+  function showLoginError(message) {
+    const error = document.getElementById('error-msg');
+    error.textContent = message;
+    error.style.display = 'block';
+  }
+
+  function doLogin() {
+    const user = document.getElementById('inp-user').value.trim().toLowerCase();
+    const passInput = document.getElementById('inp-pass');
+    const pass = passInput.value.trim();
+    document.getElementById('error-msg').style.display = 'none';
+
+    if (!user || !pass) {
+      showLoginError('Completá el email y la contraseña para ingresar.');
+      return;
+    }
+
+    if (user === DEMO_EMAIL && DEMO_PASSWORDS.includes(pass)) {
+      sessionStorage.setItem('md_demo_estetica', 'ok');
+      window.location.href = 'portal.html';
+      return;
+    }
+
+    showLoginError('Email o contraseña incorrectos. Usá las credenciales de demostración.');
+    passInput.value = '';
+    passInput.focus();
+  }
+
+  document.getElementById('inp-user').addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') doLogin();
+  });
+</script>
+
+<!-- ══ DEMO BADGE / PORTAFOLIO ═══════════════════════════ -->
+<a href="../" aria-label="Volver al portafolio de MattDesigns" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.9);color:#fff;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)">← MattDesigns</a>
+</body>
+</html>

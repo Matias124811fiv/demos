@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════════════════════
+   Aviso de demostración — recurso compartido por las demos.
+   Solo se carga en las páginas que incluyen el banner.
+   ══════════════════════════════════════════════════════════ */
+
+:root { --md-notice-h: 0px; }
+
+.demo-notice {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  background: #FFF8E1;
+  border-bottom: 2px solid #FFC107;
+  color: #5C4A00;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.demo-notice-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1180px, 100% - 32px);
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.demo-notice-badge {
+  flex-shrink: 0;
+  background: #FFC107;
+  color: #3E2F00;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.demo-notice-text { flex: 1; margin: 0; }
+.demo-notice-text strong { font-weight: 700; }
+
+.demo-notice-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5C4A00;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .3s ease;
+}
+.demo-notice-close:hover { background: rgba(0, 0, 0, .08); }
+
+/* El banner es fijo: se corre la página y el header de cada sitio */
+body { padding-top: var(--md-notice-h, 0px); }
+nav { top: var(--md-notice-h, 0px); }
+header.fixed { top: var(--md-notice-h, 0px); }
+.mobile-menu { top: var(--md-notice-h, 0px); }
+
+/* El enlace "saltar al contenido" (Kinesiología) no debe quedar bajo el aviso */
+.demo-notice ~ a[href="#contenido"]:focus {
+  position: fixed !important;
+  top: calc(var(--md-notice-h, 0px) + 12px) !important;
+}
+
+@media (max-width: 640px) {
+  .demo-notice { font-size: 12px; }
+  .demo-notice-inner { gap: 9px; width: min(1180px, 100% - 24px); padding: 8px 0; }
+  .demo-notice-badge { font-size: 10px; padding: 3px 8px; }
+}

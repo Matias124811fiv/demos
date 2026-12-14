@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Reservá tu Consulta Gratuita | MR Abogados Buenos Aires</title>
+  <meta name="theme-color" content="#0a1828" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gradient:   linear-gradient(135deg, #0d2b4e 0%, #1a6080 45%, #c8882a 100%);
+      --gold:       #c8882a;
+      --gold-light: #e8a840;
+      --navy:       #0a1828;
+      --white:      #ffffff;
+      --bg:         #ffffff;
+      --bg2:        #f4f6f9;
+      --bg3:        #eaecf0;
+      --text:       #0a1828;
+      --text-dim:   rgba(10,24,40,0.55);
+      --border:     rgba(200,136,42,0.22);
+      --border-light: rgba(10,24,40,0.09);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 2px 20px rgba(10,24,40,0.07);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .nav-logo-text {
+      font-size: 1.65rem; font-weight: 900; letter-spacing: -1px;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.4px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 0.55rem 1.5rem; border-radius: 6px;
+      background: var(--gradient); color: white !important; font-weight: 700 !important; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HEADER */
+    .page-head {
+      padding: 9rem 6% 3rem; text-align: center;
+      background: var(--bg2); border-bottom: 1px solid var(--border-light);
+    }
+    .label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.6rem; display: block;
+    }
+    .page-head h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 900; letter-spacing: -1px;
+      line-height: 1.1; color: var(--text);
+    }
+    .page-head p { color: var(--text-dim); font-size: 1rem; margin-top: 1rem; max-width: 560px; margin-inline: auto; line-height: 1.7; }
+    .gradient-bar { height: 4px; background: var(--gradient); }
+
+    /* BOOKING LAYOUT */
+    .booking { padding: 4rem 6% 6rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; }
+
+    .card {
+      background: var(--bg); border: 1px solid var(--border-light);
+      border-radius: 14px; box-shadow: 0 4px 20px rgba(10,24,40,0.07); padding: 2.4rem;
+    }
+    .card h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .card .sub { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1.8rem; }
+
+    .step-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin: 1.8rem 0 0.9rem; display: block; }
+    .step-label:first-of-type { margin-top: 0; }
+
+    /* AREA chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .chip {
+      padding: 0.6rem 1.1rem; border-radius: 100px; cursor: pointer;
+      border: 1.5px solid var(--border-light); background: var(--bg2);
+      font-size: 0.85rem; font-weight: 600; color: var(--text); transition: all 0.2s; user-select: none;
+    }
+    .chip:hover { border-color: var(--border); }
+    .chip.active { background: var(--gradient); color: white; border-color: transparent; }
+
+    /* DATE grid */
+    .dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+    .date-btn {
+      padding: 0.8rem 0.4rem; border-radius: 10px; cursor: pointer; text-align: center;
+      border: 1.5px solid var(--border-light); background: var(--bg2); transition: all 0.2s; user-select: none;
+    }
+    .date-btn:hover:not(.disabled) { border-color: var(--border); transform: translateY(-2px); }
+    .date-btn.active { background: var(--gradient); border-color: transparent; }
+    .date-btn.active .d-day, .date-btn.active .d-num, .date-btn.active .d-mon { color: white; }
+    .date-btn.disabled { opacity: 0.32; cursor: not-allowed; }
+    .d-day { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); display: block; }
+    .d-num { font-size: 1.3rem; font-weight: 800; color: var(--text); display: block; margin: 0.15rem 0; }
+    .d-mon { font-size: 0.66rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* TIME slots */
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .slot {
+      padding: 0.7rem; border-radius: 8px; cursor: pointer; text-align: center;
+      border: 1.5px solid var(--border-light); background: var(--bg2);
+      font-size: 0.9rem; font-weight: 600; transition: all 0.2s; user-select: none;
+    }
+    .slot:hover:not(.disabled) { border-color: var(--border); }
+    .slot.active { background: var(--gradient); color: white; border-color: transparent; }
+    .slot.disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+
+    /* FORM */
+    .form-grid { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 0.4rem; }
+    .form-grid input, .form-grid textarea {
+      width: 100%; padding: 0.85rem 1.1rem; background: var(--bg2);
+      border: 1px solid var(--border-light); border-radius: 8px;
+      color: var(--text); font-family: inherit; font-size: 0.92rem; transition: border-color 0.2s;
+    }
+    .form-grid input::placeholder, .form-grid textarea::placeholder { color: rgba(10,24,40,0.35); }
+    .form-grid input:focus, .form-grid textarea:focus { outline: none; border-color: var(--gold); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+
+    .btn-primary {
+      padding: 1rem 2.2rem; border-radius: 8px; width: 100%; margin-top: 0.5rem;
+      background: var(--gradient); color: white; font-weight: 700; font-size: 0.98rem;
+      border: none; cursor: pointer; transition: opacity 0.2s, transform 0.2s; font-family: inherit;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; transform: translateY(-2px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* SUMMARY */
+    .summary { position: sticky; top: 6rem; }
+    .summary .card { padding: 2rem; }
+    .sum-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border-light); }
+    .sum-row:last-of-type { border-bottom: none; }
+    .sum-icon { width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .sum-text strong { display: block; font-size: 0.74rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.15rem; }
+    .sum-text span { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+    .sum-text .empty { color: rgba(10,24,40,0.3); font-weight: 400; font-style: italic; }
+    .note { background: var(--bg2); border-radius: 10px; padding: 1rem 1.2rem; margin-top: 1.4rem; font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
+
+    /* CONFIRMATION */
+    .confirm-overlay {
+      position: fixed; inset: 0; z-index: 200; display: none;
+      align-items: center; justify-content: center; padding: 2rem;
+      background: rgba(10,24,40,0.55); backdrop-filter: blur(6px);
+    }
+    .confirm-overlay.show { display: flex; }
+    .confirm-box {
+      background: var(--bg); border-radius: 16px; max-width: 460px; width: 100%;
+      padding: 2.8rem; text-align: center; box-shadow: 0 30px 80px rgba(10,24,40,0.3);
+      border-top: 4px solid var(--gold);
+    }
+    /* TICK ANIMATION */
+    .tick-circle {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1.4rem;
+      background: #22c55e;
+      display: flex; align-items: center; justify-content: center;
+      animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.3); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .tick-path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: drawTick 0.45s 0.3s ease-out forwards;
+    }
+    @keyframes drawTick { to { stroke-dashoffset: 0; } }
+
+    /* BUTTON LOADING */
+    .btn-loading { position: relative; color: transparent !important; pointer-events: none; opacity: 1 !important; }
+    .btn-loading::after {
+      content: ''; position: absolute; width: 22px; height: 22px;
+      border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #fff;
+      border-radius: 50%; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* HAMBURGER MÓVIL */
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 101; }
+    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem;
+      transform: translateY(-100%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a { font-size: 1.5rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.5px; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .m-cta { background: var(--gradient); color: white !important; padding: 0.9rem 2.5rem; border-radius: 8px; margin-top: 0.5rem; }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in-view { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.18s; }
+    .reveal-d2 { transition-delay: 0.34s; }
+
+    .confirm-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .confirm-box p { color: var(--text-dim); line-height: 1.7; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .confirm-detail { background: var(--bg2); border-radius: 10px; padding: 1.2rem; margin: 1.4rem 0; text-align: left; }
+    .confirm-detail div { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.9rem; }
+    .confirm-detail div span:first-child { color: var(--text-dim); }
+    .confirm-detail div span:last-child { font-weight: 700; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255,255,255,0.55); padding: 2.5rem 6%; text-align: center; font-size: 0.85rem; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .booking { grid-template-columns: 1fr; }
+      .summary { position: static; }
+      .dates { grid-template-columns: repeat(5, 1fr); }
+      .slots { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .dates { grid-template-columns: repeat(3, 1fr); }
+      .slots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo"><span class="nav-logo-text">MR Abogados</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="login.html">Portal Clientes</a></li>
+      <li><a href="reservas.html" class="nav-cta">Reservar</a></li>
+    </ul>
+    <button class="nav-burger" id="nav-burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" onclick="closeMobileMenu()">Inicio</a>
+    <a href="login.html" onclick="closeMobileMenu()">Portal clientes</a>
+    <a href="reservas.html" class="m-cta" onclick="closeMobileMenu()">Reservar turno</a>
+  </div>
+
+  <header class="page-head reveal">
+    <span class="label">Agenda online</span>
+    <h1>Reservá tu consulta</h1>
+    <p>Elegí el área, el día y el horario. Coordinás tu primera consulta en menos de un minuto, sin llamadas ni esperas.</p>
+  </header>
+  <div class="gradient-bar"></div>
+
+  <section class="booking">
+    <!-- LEFT: form -->
+    <div class="card reveal reveal-d1">
+      <h2>Coordiná tu turno</h2>
+      <p class="sub">Primera consulta de orientación · 30 minutos · sin cargo</p>
+
+      <span class="step-label">1 · Área de tu caso</span>
+      <div class="chips" id="chips">
+        <div class="chip" data-area="Sucesiones">Sucesiones</div>
+        <div class="chip" data-area="Derecho de Familia">Familia</div>
+        <div class="chip" data-area="Derecho Laboral">Laboral</div>
+        <div class="chip" data-area="Accidentes de tránsito">Accidentes</div>
+        <div class="chip" data-area="Otra consulta">Otra</div>
+      </div>
+
+      <span class="step-label">2 · Elegí el día</span>
+      <div class="dates" id="dates"></div>
+
+      <span class="step-label">3 · Elegí el horario</span>
+      <div class="slots" id="slots"></div>
+
+      <span class="step-label">4 · Tus datos</span>
+      <div class="form-grid">
+        <div class="form-row">
+          <input type="text" id="f-name" placeholder="Nombre y apellido" />
+          <input type="tel" id="f-phone" placeholder="Teléfono / WhatsApp" />
+        </div>
+        <input type="email" id="f-email" placeholder="Email" />
+        <textarea id="f-msg" rows="3" placeholder="Contanos brevemente tu situación (opcional)"></textarea>
+      </div>
+
+      <button class="btn-primary" id="submit" disabled>Confirmar reserva</button>
+    </div>
+
+    <!-- RIGHT: summary -->
+    <div class="summary reveal reveal-d2">
+      <div class="card">
+        <h2 style="font-size:1.2rem; margin-bottom:1.4rem;">Resumen</h2>
+        <div class="sum-row">
+          <div class="sum-icon">⚖️</div>
+          <div class="sum-text"><strong>Área</strong><span id="s-area" class="empty">Seleccioná un área</span></div>
+        </div>
+        <div class="sum-row">
+          <div class="sum-icon">📅</div>
+          <div class="sum-text"><strong>Día</strong><span id="s-date" class="empty">Sin elegir</span></div>
+        </div>
+        <div class="sum-row">
+          <div class="sum-icon">🕐</div>
+          <div class="sum-text"><strong>Horario</strong><span id="s-time" class="empty">Sin elegir</span></div>
+        </div>
+        <div class="sum-row">
+          <div class="sum-icon">📍</div>
+          <div class="sum-text"><strong>Modalidad</strong><span>Presencial u online (videollamada)</span></div>
+        </div>
+        <div class="note">Recibirás la confirmación por email y un recordatorio por WhatsApp 24 hs antes. Podés reprogramar sin costo hasta 12 hs antes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="confirm-overlay" id="overlay">
+    <div class="confirm-box">
+      <div class="tick-circle" id="tick-circle">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path class="tick-path" d="M7 18 L15 26 L29 10" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>¡Reserva confirmada!</h3>
+      <p id="confirm-name">Te esperamos, gracias por confiar en nosotros.</p>
+      <div class="confirm-detail">
+        <div><span>Área</span><span id="c-area">—</span></div>
+        <div><span>Día</span><span id="c-date">—</span></div>
+        <div><span>Horario</span><span id="c-time">—</span></div>
+      </div>
+      <p style="font-size:0.85rem;">Enviamos los detalles a tu email. Nos comunicamos a la brevedad para confirmar.</p>
+      <button class="btn-primary" onclick="closeModal()">Listo</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 MR Abogados · Buenos Aires · <a href="index.html">Volver al inicio</a>
+  </footer>
+
+  <script>
+    const state = { area: null, date: null, time: null };
+
+    // Build next 10 business days
+    const dias = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const datesEl = document.getElementById('dates');
+    let added = 0, cursor = new Date();
+    while (added < 10) {
+      cursor.setDate(cursor.getDate() + 1);
+      const dow = cursor.getDay();
+      if (dow === 0 || dow === 6) continue; // skip weekends
+      const d = new Date(cursor);
+      const btn = document.createElement('div');
+      btn.className = 'date-btn';
+      btn.innerHTML = `<span class="d-day">${dias[d.getDay()]}</span><span class="d-num">${d.getDate()}</span><span class="d-mon">${meses[d.getMonth()]}</span>`;
+      btn.dataset.label = `${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`;
+      btn.onclick = () => selectDate(btn);
+      datesEl.appendChild(btn);
+      added++;
+    }
+
+    const allSlots = ['09:00','10:00','11:00','12:00','15:00','16:00','17:00','18:00'];
+    const slotsEl = document.getElementById('slots');
+
+    function renderSlots() {
+      slotsEl.innerHTML = '';
+      allSlots.forEach((t, i) => {
+        const s = document.createElement('div');
+        s.className = 'slot';
+        // pseudo-random unavailability based on chosen date for realism
+        const seed = state.date ? state.date.charCodeAt(state.date.length-1) : 0;
+        if ((i + seed) % 5 === 0) s.classList.add('disabled');
+        s.textContent = t;
+        if (!s.classList.contains('disabled')) s.onclick = () => selectTime(s, t);
+        slotsEl.appendChild(s);
+      });
+    }
+    renderSlots();
+
+    document.querySelectorAll('.chip').forEach(c => {
+      c.onclick = () => {
+        document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        state.area = c.dataset.area;
+        document.getElementById('s-area').textContent = state.area;
+        document.getElementById('s-area').classList.remove('empty');
+        check();
+      };
+    });
+
+    function selectDate(btn) {
+      document.querySelectorAll('.date-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      state.date = btn.dataset.label;
+      state.time = null;
+      document.getElementById('s-date').textContent = state.date;
+      document.getElementById('s-date').classList.remove('empty');
+      document.getElementById('s-time').textContent = 'Sin elegir';
+      document.getElementById('s-time').classList.add('empty');
+      renderSlots();
+      check();
+    }
+
+    function selectTime(s, t) {
+      document.querySelectorAll('.slot').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+      state.time = t;
+      document.getElementById('s-time').textContent = t + ' hs';
+      document.getElementById('s-time').classList.remove('empty');
+      check();
+    }
+
+    function check() {
+      const ok = state.area && state.date && state.time && document.getElementById('f-name').value.trim();
+      document.getElementById('submit').disabled = !ok;
+    }
+    document.getElementById('f-name').addEventListener('input', check);
+
+    document.getElementById('submit').onclick = () => {
+      const btn = document.getElementById('submit');
+      btn.classList.add('btn-loading');
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('c-area').textContent = state.area;
+        document.getElementById('c-date').textContent = state.date;
+        document.getElementById('c-time').textContent = state.time + ' hs';
+        const name = document.getElementById('f-name').value.trim();
+        document.getElementById('confirm-name').textContent = `Gracias ${name.split(' ')[0]}, tu lugar quedó reservado.`;
+        // reiniciar animaciones del tick para que se reproduzcan cada vez
+        const tc = document.getElementById('tick-circle');
+        const tp = tc.querySelector('.tick-path');
+        tc.style.animation = 'none'; tp.style.animation = 'none';
+        void tc.offsetWidth;
+        tc.style.animation = ''; tp.style.animation = '';
+        document.getElementById('overlay').classList.add('show');
+        btn.classList.remove('btn-loading');
+        btn.disabled = false;
+        check();
+      }, 1500);
+    };
+
+    function closeModal() {
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    // Menú hamburguesa
+    const burger = document.getElementById('nav-burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function closeMobileMenu() {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  <a href="../" aria-label="Volver al portafolio de MattDesigns" style="position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.9);color:#fff;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)">← MattDesigns</a>
+</body>
+</html>

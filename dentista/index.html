@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental Palermo - Estética y Blanqueamiento Dental</title>
+  <meta name="description" content="Odontología adhesiva de alta calidad con tecnología de última generación en Palermo, Buenos Aires">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Aviso de demostración -->
+  <div class="demo-notice" id="demoNotice" role="alert">
+    <div class="container demo-notice-inner">
+      <span class="demo-notice-badge">Demo</span>
+      <p class="demo-notice-text">
+        Este sitio es una <strong>demostración de venta</strong>. No se busca suplantar la identidad de ninguna persona, profesional ni marca. El teléfono, la dirección y los datos de contacto son ficticios.
+      </p>
+      <button class="demo-notice-close" id="demoNoticeClose" type="button" aria-label="Cerrar aviso">&times;</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-container">
+      <!-- Logo -->
+      <div class="header-logo">
+        <a href="index.html" class="logo-link">
+          <img 
+            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/Dental_20_1__edited_edited-1.png"
+            alt="Dental Palermo"
+            class="logo-img"
+          >
+          <div class="logo-text">
+            <span class="logo-name">Dental Palermo</span>
+            <span class="logo-tagline">Estética y Blanqueamiento</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="header-nav">
+        <ul class="nav-list">
+          <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+          <li><a href="#tecnologia" class="nav-link">Tecnología</a></li>
+          <li><a href="#tratamientos" class="nav-link">Tratamientos</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <a href="https://wa.me/5491155555555" class="btn-outline">Reservar Turno</a>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul class="mobile-nav-list">
+        <li><a href="#nosotros" class="mobile-nav-link">Nosotros</a></li>
+        <li><a href="#tecnologia" class="mobile-nav-link">Tecnología</a></li>
+        <li><a href="#tratamientos" class="mobile-nav-link">Tratamientos</a></li>
+        <li><a href="#contacto" class="mobile-nav-link">Contacto</a></li>
+      </ul>
+      <a href="https://wa.me/5491155555555" class="btn-primary mobile-cta">Reservar Turno</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img 
+        src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1920&q=80"
+        alt="Consultorio odontológico moderno con sillón dental"
+        class="hero-img"
+      >
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-text animate-fade-in">
+        <span class="hero-badge">Palermo, Buenos Aires</span>
+        <h1 class="hero-title">
+          <span>Estética y</span>
+          <span>Blanqueamiento</span>
+          <span class="hero-title-dark">Dental</span>
+        </h1>
+        <p class="hero-description">Odontología adhesiva de alta calidad con tecnología de última generación</p>
+        <div class="hero-buttons">
+          <a href="https://wa.me/5491155555555" class="btn-primary">
+            <svg class="whatsapp-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Reservar Turno
+          </a>
+          <a href="#nosotros" class="btn-outline-white">Conocer más</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-contact-badge">
+      <p class="badge-label">Whatsapp</p>
+      <a href="https://wa.me/5491155555555" class="badge-phone">011 5555-5555</a>
+    </div>
+  </section>
+
+  <!-- Nosotros Section -->
+  <section class="nosotros" id="nosotros">
+    <div class="container nosotros-container">
+      <div class="nosotros-image animate-slide-left">
+        <img 
+          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/a4ce62_ed7fbf4d39e8485eb5a4da80c74d5981f001-4.jpg"
+          alt="Consultorio Dental Palermo"
+        >
+      </div>
+      <div class="nosotros-content animate-slide-right">
+        <span class="section-badge">¿Quiénes somos?</span>
+        <h2 class="section-title">MODALIDAD DE TRABAJO</h2>
+        <p class="nosotros-text">
+          Pensada para brindar la mayor comodidad durante las sesiones al mismo tiempo que goza de un ambiente de amabilidad y privacidad. Estricta metodología de trabajo que refleja calidad de servicio, seguridad, eficacia y puntualidad.
+        </p>
+        <p class="nosotros-text">
+          Atención únicamente particular con materiales certificados por la Asociación Dental Americana. Dedicamos todo el tiempo necesario para realizar tratamientos de alta calidad.
+        </p>
+        <div class="nosotros-badges">
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span>Calidad</span>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <span>Seguridad</span>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <span>Eficacia</span>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span>Puntualidad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tecnología Section -->
+  <section class="tecnologia" id="tecnologia">
+    <div class="container">
+      <div class="section-header animate-fade-in">
+        <span class="section-badge-white">Equipamiento Premium</span>
+        <h2 class="section-title">TECNOLOGÍA DE PUNTA</h2>
+        <p class="section-description">Contamos con el equipo odontológico más moderno disponible para brindarle la mayor efectividad y seguridad</p>
+      </div>
+
+      <div class="equipment-grid">
+        <div class="equipment-card animate-scale-in">
+          <div class="equipment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/a4ce62_ed7fbf4d39e8485eb5a4da80c74d5981f001-4.jpg" alt="Microscopio Extaro 300">
+            <div class="equipment-overlay"></div>
+            <div class="equipment-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="equipment-content">
+            <h3>Microscopio Extaro 300</h3>
+            <p>Extrema magnificación para un trabajo de precisión</p>
+          </div>
+        </div>
+
+        <div class="equipment-card animate-scale-in" style="animation-delay: 0.1s">
+          <div class="equipment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/a4ce62_46ea9a58ad4d4665a839bdf13649c43df002-3.jpg" alt="Scanner Intraoral con IA">
+            <div class="equipment-overlay"></div>
+            <div class="equipment-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="equipment-content">
+            <h3>Scanner Intraoral con IA</h3>
+            <p>Imagen 3D e informe de salud con inteligencia artificial</p>
+          </div>
+        </div>
+
+        <div class="equipment-card animate-scale-in" style="animation-delay: 0.2s">
+          <div class="equipment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/a4ce62_ed7fbf4d39e8485eb5a4da80c74d5981f001-4.jpg" alt="Luz LED Valo-X">
+            <div class="equipment-overlay"></div>
+            <div class="equipment-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="equipment-content">
+            <h3>Luz LED Valo-X</h3>
+            <p>Polimerización completa y activación de blanqueamiento</p>
+          </div>
+        </div>
+
+        <div class="equipment-card animate-scale-in" style="animation-delay: 0.3s">
+          <div class="equipment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/a4ce62_46ea9a58ad4d4665a839bdf13649c43df002-3.jpg" alt="Impresora 3D AccuFab">
+            <div class="equipment-overlay"></div>
+            <div class="equipment-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="equipment-content">
+            <h3>Impresora 3D AccuFab</h3>
+            <p>Restauraciones adhesivas impresas al momento</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features List -->
+      <div class="features-box animate-fade-in">
+        <div class="features-left">
+          <h3>Equipamiento Completo</h3>
+          <p>Todos los materiales utilizados llevan el sello de la Asociación Dental Americana que cumple con los más estrictos controles de calidad.</p>
+        </div>
+        <div class="features-right">
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Cámara intraoral digital de alta definición</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Radiovisiografía digital con menor radiación</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Aire abrasivo para eliminación de caries sin anestesia</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Airstream biofilm ABC sin contacto</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Autoclave digital para esterilización completa</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Diagnodent pen láser para diagnóstico precoz</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span>Anestesia con inyección digital</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tratamientos Section -->
+  <section class="tratamientos" id="tratamientos">
+    <div class="container">
+      <div class="section-header animate-fade-in">
+        <span class="section-badge">Nuestros Servicios</span>
+        <h2 class="section-title">TRATAMIENTOS</h2>
+        <p class="section-description">Especialistas en estética dental y blanqueamiento profesional con la más alta tecnología</p>
+      </div>
+
+      <div class="treatments-grid">
+        <div class="treatment-card animate-scale-in">
+          <div class="treatment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-tusonrisargentina-com/assets/images/estetica-12.jpg" alt="Blanqueamiento Dental">
+          </div>
+          <div class="treatment-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <div class="treatment-content">
+            <h3>Blanqueamiento Dental</h3>
+            <p>Técnica profesional con luz LED Valo-X para resultados visibles desde la primera sesión.</p>
+            <a href="https://wa.me/5491155555555" class="btn-small">Consultar</a>
+          </div>
+        </div>
+
+        <div class="treatment-card animate-scale-in" style="animation-delay: 0.1s">
+          <div class="treatment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-tusonrisargentina-com/assets/images/odontologia_general-3.jpg" alt="Estética Dental">
+          </div>
+          <div class="treatment-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="treatment-content">
+            <h3>Estética Dental</h3>
+            <p>Carillas, restauraciones adhesivas y diseño de sonrisa con tecnología 3D.</p>
+            <a href="https://wa.me/5491155555555" class="btn-small">Consultar</a>
+          </div>
+        </div>
+
+        <div class="treatment-card animate-scale-in" style="animation-delay: 0.2s">
+          <div class="treatment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-tusonrisargentina-com/assets/images/endononcia-7.jpg" alt="Restauraciones Adhesivas">
+          </div>
+          <div class="treatment-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+            </svg>
+          </div>
+          <div class="treatment-content">
+            <h3>Restauraciones Adhesivas</h3>
+            <p>Técnicas mínimamente invasivas con resinas de última generación.</p>
+            <a href="https://wa.me/5491155555555" class="btn-small">Consultar</a>
+          </div>
+        </div>
+
+        <div class="treatment-card animate-scale-in" style="animation-delay: 0.3s">
+          <div class="treatment-image">
+            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-tusonrisargentina-com/assets/images/periodoncia-10.jpg" alt="Prevención y Diagnóstico">
+          </div>
+          <div class="treatment-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div class="treatment-content">
+            <h3>Prevención y Diagnóstico</h3>
+            <p>Scanner con IA y láser diagnóstico para detección temprana.</p>
+            <a href="https://wa.me/5491155555555" class="btn-small">Consultar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Testimonios Section -->
+  <section class="testimonios" id="testimonios">
+    <div class="container">
+      <div class="section-header animate-fade-in">
+        <span class="section-badge">Lo que dicen nuestros pacientes</span>
+        <h2 class="section-title">TESTIMONIOS</h2>
+        <p class="section-description">La satisfaccion de nuestros pacientes es nuestra mayor recompensa</p>
+      </div>
+
+      <div class="testimonios-grid">
+        <div class="testimonio-card animate-scale-in">
+          <div class="testimonio-header">
+            <div class="testimonio-avatar">R</div>
+            <div class="testimonio-info">
+              <h4>Renan Dias Baptista</h4>
+              <span class="testimonio-reviews">1 resena</span>
+            </div>
+          </div>
+          <div class="testimonio-rating">
+            <span class="stars">★★★★★</span>
+            <span class="testimonio-date">Hace 4 meses</span>
+          </div>
+          <p class="testimonio-text">Cuando llegue al consultorio tenia un monton de problemas dentales y el Dr. Claudio me los soluciono todos. Realmente transformo mi sonrisa. El tratamiento fue de primer nivel, con materiales de altisima calidad, y el cambio se nota en cada detalle. Claudio es muy claro para explicar, tiene una paciencia enorme y transmite muchisima confianza. Ademas de lo profesional, lo que mas valoro es su calidez y la dedicacion con la que atiende a cada paciente. Sin dudas trabaja con los estandares mas altos y siempre te ofrece lo mejor que hay. Lo recomiendo al 100%.</p>
+        </div>
+
+        <div class="testimonio-card animate-scale-in" style="animation-delay: 0.1s">
+          <div class="testimonio-header">
+            <div class="testimonio-avatar testimonio-avatar-purple">C</div>
+            <div class="testimonio-info">
+              <h4>Claudia Paveri</h4>
+              <span class="testimonio-reviews">3 resenas</span>
+            </div>
+          </div>
+          <div class="testimonio-rating">
+            <span class="stars">★★★★★</span>
+            <span class="testimonio-date">Hace 4 meses</span>
+          </div>
+          <p class="testimonio-text">Si tengo que resumir en una frase mi experiencia: es el mejor profesional de la salud que he conocido en mi vida. A la par, una persona maravillosa, fuera de serie, que estoy inmensamente agradecida al universo de haber tenido la suerte de conocer. Trato impecable en todos los aspectos y una calidad humana que me ha reconciliado con el lado bueno de la vida en los momentos dificiles. Seras mi odontologo de por vida y aquel al que recomendare con los ojos cerrados. Gracias por tanto Claudio!</p>
+        </div>
+
+        <div class="testimonio-card animate-scale-in" style="animation-delay: 0.2s">
+          <div class="testimonio-header">
+            <div class="testimonio-avatar testimonio-avatar-photo">
+              <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/4faa978d-3fbb-453e-8693-7dcd6db1ffb1/104603CC-8952-47A3-9096-AE8F95ED3F48-1770340136014.png?width=100&height=100&resize=cover" alt="Maximiliano Giuliani">
+            </div>
+            <div class="testimonio-info">
+              <h4>Maximiliano Giuliani</h4>
+              <span class="testimonio-reviews">13 resenas</span>
+            </div>
+          </div>
+          <div class="testimonio-rating">
+            <span class="stars">★★★★★</span>
+            <span class="testimonio-date">Hace un ano</span>
+          </div>
+          <p class="testimonio-text">He pasado por numerosos profesionales y situaciones, y tengo el agrado de decir que el Dr. Claudio Sorrentino es uno de los mejores profesionales que he tenido el gusto de cruzarme. Claudio es meticuloso, limpio, atento al detalle y no tiene problemas en explicar los procedimientos detalladamente. Ademas, quiero destacar el consultorio, que no solo es impecable, sino que ademas cuenta con tecnologia de muy alto nivel, algo que no es tan comun ver por estos lares. Sin lugar a dudas, recomiendo a Claudio y a Dental Palermo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Diagnóstico Section -->
+  <section class="prediagnostico" id="prediagnostico">
+    <div class="container">
+      <div class="section-header animate-fade-in">
+        <span class="section-badge">Solicitar Turno</span>
+        <h2 class="section-title">PRE-DIAGNOSTICO</h2>
+        <p class="section-description">Completá el formulario y te contactamos por WhatsApp para coordinar tu turno</p>
+      </div>
+
+      <div class="form-wrapper animate-scale-in">
+        <!-- Step 1 -->
+        <div class="form-step" id="formStep1">
+          <h3 class="form-step-title">¿Cual es el motivo de tu consulta?</h3>
+          <div class="motivo-grid">
+            <button class="motivo-card" data-motivo="Implantes" type="button">
+              <span class="motivo-icon">🦷</span>
+              <span class="motivo-label">Implantes</span>
+            </button>
+            <button class="motivo-card" data-motivo="Estetica / Carillas" type="button">
+              <span class="motivo-icon">✨</span>
+              <span class="motivo-label">Estetica / Carillas</span>
+            </button>
+            <button class="motivo-card" data-motivo="Urgencia / Dolor" type="button">
+              <span class="motivo-icon">🚨</span>
+              <span class="motivo-label">Urgencia / Dolor</span>
+            </button>
+            <button class="motivo-card" data-motivo="Control General" type="button">
+              <span class="motivo-icon">📅</span>
+              <span class="motivo-label">Control General</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step form-step-hidden" id="formStep2">
+          <h3 class="form-step-title">¿Como te llamas?</h3>
+          <div class="form-input-group">
+            <input type="text" id="patientName" class="form-input" placeholder="Tu nombre completo" autocomplete="name">
+          </div>
+          <button class="btn-whatsapp" id="btnWhatsapp" type="button">
+            <svg class="whatsapp-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Solicitar Turno por WhatsApp
+          </button>
+          <button class="form-back-btn" id="formBackBtn" type="button">← Volver a elegir motivo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa Section -->
+  <section class="mapa" id="mapa">
+    <div class="container">
+      <div class="section-header animate-fade-in">
+        <span class="section-badge">Ubicacion</span>
+        <h2 class="section-title">DONDE ENCONTRARNOS</h2>
+        <p class="section-description">Av. Ejemplo 1234, Palermo, CABA (dirección ficticia)</p>
+      </div>
+      <div class="mapa-container animate-scale-in">
+        <iframe 
+          src="https://maps.google.com/maps?q=Palermo%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          width="100%" 
+          height="450" 
+          style="border:0; border-radius: 20px;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Dental Palermo - Ubicación de ejemplo en Palermo, Buenos Aires">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Logo & Description -->
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img 
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4faa978d-3fbb-453e-8693-7dcd6db1ffb1-dentalpalermo-com-ar/assets/images/Dental_20_1__edited_edited-1.png"
+              alt="Dental Palermo"
+              class="footer-logo-img"
+            >
+            <div class="footer-logo-text">
+              <span class="footer-logo-name">Dental Palermo</span>
+              <span class="footer-logo-tagline">Estética y Blanqueamiento</span>
+            </div>
+          </div>
+          <p class="footer-description">Odontología adhesiva de alta calidad con tecnología de última generación en el corazón de Palermo.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-icon" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer-col">
+          <h3 class="footer-title">Enlaces</h3>
+          <ul class="footer-links">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#tecnologia">Tecnología</a></li>
+            <li><a href="#tratamientos">Tratamientos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact -->
+        <div class="footer-col">
+          <h3 class="footer-title">Contacto</h3>
+          <ul class="footer-contact">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <a href="https://wa.me/5491155555555">011 5555-5555</a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Av. Ejemplo 1234, Palermo, CABA</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Hours -->
+        <div class="footer-col">
+          <h3 class="footer-title">Horario</h3>
+          <ul class="footer-hours">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <span class="hours-label">Lunes a Viernes</span>
+                <span class="hours-time">9:00 - 19:00</span>
+              </div>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <span class="hours-label">Sábados</span>
+                <span class="hours-time">9:00 - 14:00</span>
+              </div>
+            </li>
+          </ul>
+          <a href="https://wa.me/5491155555555" class="footer-cta">
+            <svg class="whatsapp-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Reservar Turno
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dental Palermo - Buenos Aires. Todos los derechos reservados.</p>
+        <p class="footer-demo-note">Sitio de demostración con fines de venta. No representa ni busca suplantar la identidad de ningún profesional, marca o consultorio real. Los números de teléfono, la dirección y los datos de contacto son ficticios.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <a href="../" aria-label="Volver al portafolio de MattDesigns" style="position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.9);color:#fff;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)">← MattDesigns</a>
+</body>
+</html>

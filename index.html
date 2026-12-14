@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MattDesigns — Diseño web que hace crecer tu negocio</title>
+<meta name="description" content="Portafolio de MattDesigns: cuatro sitios web demostrativos para odontología, medicina estética, estudio jurídico y kinesiología. Diseño moderno, responsive y pensado para convertir.">
+<meta name="theme-color" content="#12BDB2">
+<meta name="author" content="MattDesigns">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mattdesigns.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mattdesigns.com/">
+<meta property="og:title" content="MattDesigns — Diseño web que hace crecer tu negocio">
+<meta property="og:description" content="Cuatro demos completas y navegables: odontología, medicina estética, estudio jurídico y kinesiología.">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,600&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2FAF7;
+    --paper-2: #FFFFFF;
+    --cream: #FFFBF1;
+    --turq: #12BDB2;
+    --turq-2: #0FA79D;
+    --turq-deep: #0B8C85;
+    --turq-dark: #07615E;
+    --turq-soft: #CFF0EC;
+    --turq-mist: #E6F7F4;
+    --ink: #10201F;
+    --muted: #5D7370;
+    --line: rgba(16,32,31,.14);
+    --line-2: rgba(16,32,31,.26);
+    --radius: 24px;
+    --container: 1180px;
+    --font-display: "Bodoni Moda", "Instrument Serif", Georgia, serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-hand: "Caveat", "Segoe Script", cursive;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+  ::selection { background: var(--turq); color: var(--ink); }
+
+  :focus-visible {
+    outline: 3px solid var(--turq-dark);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 18px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--turq);
+    color: var(--ink);
+    font-weight: 800;
+    transition: top .2s ease;
+  }
+  .skip-link:focus { top: 14px; }
+
+  .container { width: min(var(--container), 100% - 44px); margin-inline: auto; }
+
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(620px 420px at 88% -8%, rgba(18,189,178,.14), transparent 70%),
+      radial-gradient(520px 400px at 0% 38%, rgba(18,189,178,.09), transparent 72%);
+  }
+  /* ── FRANJA SUPERIOR ─────────────────────────────────── */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .topbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 9px 0;
+    text-align: center;
+  }
+  .topbar b { color: var(--turq); font-size: .8rem; letter-spacing: 0; }
+
+  /* ── HEADER ──────────────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--turq);
+    border-bottom: 2px solid var(--ink);
+    transition: box-shadow .25s ease;
+  }
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -13px;
+    height: 14px;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 12px 0, var(--turq) 12px, transparent 12.8px);
+    background-size: 24px 14px;
+    background-repeat: repeat-x;
+  }
+  .site-header.is-scrolled { box-shadow: 0 12px 26px -18px rgba(11,58,55,.85); }
+
+  .header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 13px 0;
+  }
+
+  .brand { display: inline-flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    flex: none;
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--turq);
+    font-family: var(--font-display);
+    font-size: .98rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-text strong {
+    font-family: var(--font-hand);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  .brand-text small {
+    color: rgba(16,32,31,.72);
+    font-size: .56rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  .nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+  .nav a {
+    position: relative;
+    padding-bottom: 4px;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    transition: opacity .2s ease;
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .nav a:hover::after,
+  .nav a:focus-visible::after { transform: scaleX(1); }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 4px;
+    padding: 8px 8px 8px 18px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .cta-dot {
+    display: grid; place-items: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--turq);
+    color: var(--ink);
+    font-size: .82rem;
+    line-height: 1;
+  }
+  .header-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(7,97,94,.35); }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 8px 14px 8px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper-2);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .nav-toggle-bars { display: grid; gap: 4px; width: 16px; }
+  .nav-toggle-bars i { height: 2px; background: var(--ink); border-radius: 2px; transition: transform .22s ease; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars i:first-child { transform: translateY(3px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero { padding: clamp(46px, 6.5vw, 82px) 0 clamp(44px, 6vw, 66px); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper-2);
+    box-shadow: 2px 2px 0 var(--turq-soft);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .eyebrow i {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--turq);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(18,189,178,.55); }
+    50% { box-shadow: 0 0 0 6px rgba(18,189,178,0); }
+  }
+
+  .hero h1 {
+    margin-top: 22px;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.45rem, 6vw, 4.7rem);
+    font-weight: 600;
+    line-height: .99;
+    letter-spacing: -.025em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--turq-deep);
+  }
+
+  .hero-sub {
+    max-width: 52ch;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: clamp(.95rem, 1.25vw, 1.04rem);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .01em;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 4px 4px 0 var(--turq);
+  }
+  .btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--turq); }
+  .btn-ghost {
+    background: var(--paper-2);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--turq-soft);
+  }
+  .btn-ghost:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--turq-soft); background: var(--cream); }
+  .btn-ico {
+    display: grid; place-items: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--turq);
+    color: var(--ink);
+  }
+
+  /* ── SECCIONES ───────────────────────────────────────── */
+  .section { padding: clamp(56px, 8vw, 94px) 0 0; scroll-margin-top: 96px; }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .badge-num {
+    display: grid; place-items: center;
+    width: 50px; height: 50px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper-2);
+    box-shadow: 0 0 0 6px var(--turq-soft);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .kicker {
+    color: var(--turq-dark);
+    font-size: .69rem;
+    font-weight: 800;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  .section-head h2,
+  .contact-copy h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 4.4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -.02em;
+  }
+  .section-head h2 em,
+  .contact-copy h2 em,
+  .footer-cta h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--turq-deep);
+  }
+
+  /* ── TARJETAS DE DEMO ───────────────────────────────── */
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 30px);
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+
+  .demo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 13px 13px 20px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    box-shadow: 0 16px 32px -26px rgba(11,58,55,.9);
+    transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+  }
+  .demo-card:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--turq); }
+  .demo-card:focus-visible { outline: 3px solid var(--turq-dark); outline-offset: 4px; }
+
+  .demo-preview {
+    position: relative;
+    padding: 10px;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: var(--turq-mist);
+  }
+
+  .demo-tag {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-size: .6rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0 rgba(16,32,31,.12);
+  }
+  .demo-tag::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent, var(--turq));
+  }
+
+  /* captura real del sitio dentro de la tarjeta */
+  .demo-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 10px;
+    background: var(--turq-mist);
+  }
+
+  .demo-body { display: flex; flex-direction: column; flex: 1; padding: 18px 7px 0; }
+  .demo-heading { display: flex; align-items: baseline; gap: 10px; }
+  .demo-index {
+    font-family: var(--font-display);
+    font-size: .86rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--accent, var(--turq-dark));
+  }
+  .demo-heading h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.15;
+  }
+  .demo-sub { margin-top: 2px; color: var(--turq-dark); font-size: .73rem; font-weight: 700; }
+  .demo-desc { margin-top: 11px; color: var(--muted); font-size: .89rem; }
+
+  .demo-features { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .demo-features li {
+    padding: 5px 10px;
+    border: 1.5px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: .69rem;
+    font-weight: 600;
+  }
+
+  .demo-access {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 14px;
+    padding: 9px 12px;
+    border: 1.5px dashed var(--line-2);
+    border-radius: 12px;
+    background: var(--turq-mist);
+    font-size: .71rem;
+    color: var(--muted);
+  }
+  .demo-access b {
+    color: var(--turq-dark);
+    font-weight: 800;
+    font-size: .61rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .access-item { display: inline-flex; align-items: center; gap: 6px; }
+  .demo-access em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: .59rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .demo-access code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .69rem;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .demo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 18px;
+  }
+  .demo-folder {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .67rem;
+    color: var(--muted);
+  }
+  .demo-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .76rem;
+    font-weight: 800;
+  }
+  .demo-open b {
+    display: grid; place-items: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--turq);
+    border: 1.5px solid var(--ink);
+    font-size: .78rem;
+    line-height: 1;
+    transition: transform .25s ease;
+  }
+  .demo-card:hover .demo-open b { transform: translateX(3px); }
+
+  .demo-card[data-accent="dental"] { --accent: #1C7C8C; }
+  .demo-card[data-accent="estetica"] { --accent: #5F7150; }
+  .demo-card[data-accent="abogado"] { --accent: #A87C1F; }
+  .demo-card[data-accent="kinesio"] { --accent: #3F6B34; }
+
+  .demo-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    background: var(--cream);
+    box-shadow: 4px 4px 0 var(--turq-soft);
+  }
+  .demo-hint-icon {
+    flex: none;
+    display: grid; place-items: center;
+    width: 40px; height: 40px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--turq);
+    font-size: 1rem;
+  }
+  .demo-hint strong { font-size: .9rem; font-weight: 800; }
+  .demo-hint p { margin-top: 3px; color: var(--muted); font-size: .82rem; }
+  .demo-hint code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .77rem;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* ── CONTACTO ────────────────────────────────────────── */
+  .contact-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(24px, 3.5vw, 42px);
+    padding: clamp(24px, 3.6vw, 46px);
+    border: 2px solid var(--ink);
+    border-radius: 28px;
+    background: var(--paper-2);
+    box-shadow: 10px 10px 0 var(--turq);
+  }
+  .contact-copy h2 { margin-top: 12px; }
+  .contact-copy > p { margin-top: 15px; color: var(--muted); font-size: .94rem; max-width: 46ch; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .contact-note { margin-top: 16px; color: var(--muted); font-size: .75rem; }
+  .contact-note a { color: var(--turq-dark); font-weight: 800; }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    background: var(--turq-mist);
+  }
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .contact-info ul { flex: 1; margin-top: 6px; }
+  .contact-info li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 14px;
+    padding: 10px 0;
+    border-bottom: 1.5px dashed var(--line-2);
+  }
+  .contact-info li:last-child { border-bottom: 0; }
+  .contact-info li span {
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--turq-dark);
+  }
+  .contact-info li strong { font-size: .85rem; font-weight: 700; }
+  .contact-info li a:hover { color: var(--turq-dark); }
+  .contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .71rem;
+    font-weight: 700;
+  }
+  .contact-strip a { color: var(--turq); font-weight: 800; }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  .site-footer {
+    margin-top: clamp(56px, 8vw, 94px);
+    padding: clamp(44px, 6vw, 64px) 0 78px;
+    border-top: 6px solid var(--turq);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding-bottom: clamp(28px, 4vw, 40px);
+    border-bottom: 1px solid rgba(242,250,247,.14);
+  }
+  .footer-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    max-width: 20ch;
+  }
+  .footer-cta h2 em { font-style: italic; font-weight: 400; color: var(--turq); }
+  .footer-cta .btn-primary {
+    background: var(--turq);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 rgba(242,250,247,.22);
+  }
+  .footer-cta .btn-primary:hover { box-shadow: 7px 7px 0 rgba(242,250,247,.28); }
+  .footer-cta .btn-ico { background: var(--ink); color: var(--turq); }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr .8fr .9fr;
+    gap: clamp(22px, 4vw, 42px);
+    padding-top: clamp(28px, 4vw, 40px);
+  }
+  .footer-brand .brand-mark { background: var(--turq); color: var(--ink); }
+  .footer-brand .brand-text strong { color: var(--paper); }
+  .footer-brand .brand-text small { color: rgba(242,250,247,.6); }
+  .footer-brand p { margin-top: 14px; max-width: 32ch; color: rgba(242,250,247,.66); font-size: .85rem; }
+  .footer-hand {
+    margin-top: 10px;
+    font-family: var(--font-hand);
+    font-size: 1.12rem;
+    color: var(--turq);
+  }
+  .footer-col h4 {
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--turq);
+  }
+  .footer-col ul { display: flex; flex-direction: column; gap: 9px; margin-top: 13px; }
+  .footer-col a { color: rgba(242,250,247,.72); font-size: .83rem; transition: color .2s ease; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: clamp(28px, 4vw, 40px);
+    padding-top: 18px;
+    border-top: 1px solid rgba(242,250,247,.14);
+    color: rgba(242,250,247,.55);
+    font-size: .71rem;
+  }
+  .footer-bottom a { color: var(--turq); }
+
+  /* ── BOTÓN FLOTANTE ──────────────────────────────────── */
+  .float-cta {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--turq);
+    color: var(--ink);
+    font-size: .76rem;
+    font-weight: 800;
+    box-shadow: 0 14px 26px -16px rgba(7,97,94,.95);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .float-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -16px rgba(7,97,94,1); }
+
+  /* ── ANIMACIONES ────────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 980px) {
+    .demos-grid { grid-template-columns: 1fr; }
+    .contact-card { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 760px) {
+    .container { width: min(var(--container), 100% - 32px); }
+    .topbar { font-size: .58rem; letter-spacing: .16em; }
+
+    .nav-toggle { display: inline-flex; }
+    .header-cta { display: none; }
+    .brand-text strong { font-size: 1.42rem; }
+    .brand-text small { display: none; }
+    .nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      margin: 12px 0 0;
+      padding: 8px 18px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: var(--paper-2);
+      box-shadow: 0 20px 32px -20px rgba(11,58,55,.75);
+    }
+    .nav.is-open { display: flex; }
+    .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .78rem; }
+    .nav a:last-child { border-bottom: 0; }
+    .nav a::after { display: none; }
+
+    .hero { padding-top: 34px; }
+    .hero h1 { font-size: clamp(2.15rem, 9.2vw, 3rem); }
+    .hero-actions .btn { flex: 1 1 100%; }
+
+    .demo-tag { top: 16px; right: 16px; font-size: .56rem; }
+    .demo-body { padding: 16px 6px 0; }
+    .demo-hint { padding: 16px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+    .float-cta { right: 12px; bottom: 12px; padding: 10px 14px; font-size: .72rem; }
+  }
+
+  @media (max-width: 430px) {
+    .contact-strip { font-size: .68rem; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#demos">Saltar a las demostraciones</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<p class="topbar">
+  <span class="topbar-inner"><b aria-hidden="true">★</b> Portafolio 2026 · 4 demos navegables <b aria-hidden="true">★</b></span>
+</p>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="MattDesigns — inicio">
+      <span class="brand-mark" aria-hidden="true">MD</span>
+      <span class="brand-text">
+        <strong>MattDesigns</strong>
+        <small>Diseño &amp; desarrollo web</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i></span>
+      <span>Menú</span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Navegación principal">
+      <a href="#demos">Demos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="header-cta" href="#contacto">Hablemos <span class="cta-dot" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- ══ HERO ═════════════════════════════════════════════ -->
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <span class="eyebrow"><i aria-hidden="true"></i> Portafolio 2026 · 4 demos</span>
+      <h1 id="hero-title">Diseño web que <em>hace crecer</em> tu negocio.</h1>
+      <p class="hero-sub">Bienvenido a MattDesigns. Acá vas a encontrar cuatro demos completas y navegables, pensadas para rubros distintos. Entrá a cada una y mirá cómo se vería tu negocio online: diseño a medida, velocidad, mobile-first y una experiencia creada para convertir visitas en clientes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demos">
+          Explorar las 4 demos
+          <span class="btn-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </span>
+        </a>
+        <a class="btn btn-ghost" href="#contacto">Hablemos de tu proyecto</a>
+      </div>
+    </div>
+  </section>
+  <!-- ══ DEMOS ════════════════════════════════════════════ -->
+  <section id="demos" class="section container" aria-labelledby="demos-title">
+    <div class="section-head reveal">
+      <span class="badge-num" aria-hidden="true">01</span>
+      <p class="kicker">Demostraciones</p>
+      <h2 id="demos-title">Elegí un rubro y <em>probalo</em>.</h2>
+    </div>
+
+    <div class="demos-grid">
+      <a class="demo-card reveal" data-accent="dental" style="--d:.05s" href="dentista/index.html" target="_blank" rel="noopener" aria-labelledby="demo-dental-title">
+        <div class="demo-preview">
+          <span class="demo-tag">Turnos online</span>
+          <img class="demo-shot" src="assets/dentista.png" alt="Vista previa del sitio de odontología" width="1600" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="demo-body">
+          <div class="demo-heading"><span class="demo-index">01</span><h3 id="demo-dental-title">Odontología</h3></div>
+          <p class="demo-sub">Dental Palermo · Clínica dental</p>
+          <p class="demo-desc">Landing para clínica odontológica con tratamientos, equipo profesional, obras sociales y turnos que llegan directo a WhatsApp.</p>
+          <ul class="demo-features">
+            <li>Hero + tratamientos</li>
+            <li>Turnos por WhatsApp</li>
+            <li>Mobile first</li>
+          </ul>
+          <div class="demo-actions">
+            <span class="demo-folder">/dentista</span>
+            <span class="demo-open">Abrir demo <b aria-hidden="true">↗</b></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="demo-card reveal" data-accent="estetica" style="--d:.12s" href="estetica/index.html" target="_blank" rel="noopener" aria-labelledby="demo-estetica-title">
+        <div class="demo-preview">
+          <span class="demo-tag">Incluye login demo</span>
+          <img class="demo-shot" src="assets/medicina%20estetica.png" alt="Vista previa del sitio de medicina estética" width="1600" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="demo-body">
+          <div class="demo-heading"><span class="demo-index">02</span><h3 id="demo-estetica-title">Medicina estética</h3></div>
+          <p class="demo-sub">Dra. Valentina Ríos · Medicina estética</p>
+          <p class="demo-desc">Sitio premium con tratamientos, capacitaciones y un portal privado para pacientes con turnos, historial y mensajería.</p>
+          <ul class="demo-features">
+            <li>Portal con login</li>
+            <li>Tratamientos + sedes</li>
+            <li>SEO y datos estructurados</li>
+          </ul>
+          <div class="demo-access">
+            <b>Demo</b>
+            <span class="access-item"><em>Email</em> <code>demo@mattdesigns.com</code></span>
+            <span class="access-item"><em>Clave</em> <code>demostracion</code></span>
+          </div>
+          <div class="demo-actions">
+            <span class="demo-folder">/estetica</span>
+            <span class="demo-open">Abrir demo <b aria-hidden="true">↗</b></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="demo-card reveal" data-accent="abogado" style="--d:.05s" href="abogado/index.html" target="_blank" rel="noopener" aria-labelledby="demo-abogado-title">
+        <div class="demo-preview">
+          <span class="demo-tag">Agenda online</span>
+          <img class="demo-shot" src="assets/estudio%20juridico.png" alt="Vista previa del sitio de estudio jurídico" width="1600" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="demo-body">
+          <div class="demo-heading"><span class="demo-index">03</span><h3 id="demo-abogado-title">Estudio jurídico</h3></div>
+          <p class="demo-sub">MR Abogados · Familia y sucesiones</p>
+          <p class="demo-desc">Sitio institucional con áreas de práctica, perfil del estudio, reserva de consultas y portal de clientes. Estética navy y dorada.</p>
+          <ul class="demo-features">
+            <li>Áreas de práctica</li>
+            <li>Reserva de consulta</li>
+            <li>Portal de clientes</li>
+          </ul>
+          <div class="demo-actions">
+            <span class="demo-folder">/abogado</span>
+            <span class="demo-open">Abrir demo <b aria-hidden="true">↗</b></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="demo-card reveal" data-accent="kinesio" style="--d:.12s" href="kinesiologia/index.html" target="_blank" rel="noopener" aria-labelledby="demo-kinesio-title">
+        <div class="demo-preview">
+          <span class="demo-tag">Turnos + obras sociales</span>
+          <img class="demo-shot" src="assets/kinesiologia.png" alt="Vista previa del sitio de kinesiología" width="1920" height="1080" loading="lazy" decoding="async">
+        </div>
+        <div class="demo-body">
+          <div class="demo-heading"><span class="demo-index">04</span><h3 id="demo-kinesio-title">Kinesiología</h3></div>
+          <p class="demo-sub">Centro de rehabilitación · Palermo</p>
+          <p class="demo-desc">Sitio para centro de kinesiología con tratamientos, equipo, cobertura de obras sociales y turnos coordinados por WhatsApp.</p>
+          <ul class="demo-features">
+            <li>Secciones de servicios</li>
+            <li>SEO local</li>
+            <li>Interfaz accesible</li>
+          </ul>
+          <div class="demo-actions">
+            <span class="demo-folder">/kinesiologia</span>
+            <span class="demo-open">Abrir demo <b aria-hidden="true">↗</b></span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <aside class="demo-hint reveal">
+      <div class="demo-hint-icon" aria-hidden="true">🔐</div>
+      <div>
+        <strong>Una de las demos incluye portal de pacientes</strong>
+        <p>La demo de estética tiene un área privada funcional. Ingresá con el email <code>demo@mattdesigns.com</code> y la contraseña <code>demostracion</code> (también acepta <code>Demostración</code>).</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ══ CONTACTO ═════════════════════════════════════════ -->
+  <section id="contacto" class="section container" aria-labelledby="contacto-title">
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <p class="kicker">Contacto</p>
+        <h2 id="contacto-title">¿Te gustó alguna demo? <em>Hagamos la tuya.</em></h2>
+        <p>Contame qué necesitás y te paso una propuesta con alcance, tiempos y presupuesto. Sin vueltas y con atención directa.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:hello@mattdesigns.dev?subject=Quiero%20un%20sitio%20web%20con%20MattDesigns&amp;body=Hola%20Matt!%20Vi%20las%20demos%20y%20quiero%20consultarte%20por%20un%20sitio%20para%20mi%20negocio.">
+            Escribime por email
+            <span class="btn-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/5491172444566?text=Hola%20Matt!%20Vi%20las%20demos%20y%20quiero%20consultarte%20por%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+          <a class="btn btn-ghost" href="#demos">Volver a las demos</a>
+        </div>
+        <p class="contact-note">Respondo dentro de las 24 horas · <a href="mailto:hello@mattdesigns.dev">hello@mattdesigns.dev</a></p>
+      </div>
+      <div class="contact-info">
+        <h3>Datos rápidos</h3>
+        <ul>
+          <li><span>Email</span><strong><a href="mailto:hello@mattdesigns.dev">hello@mattdesigns.dev</a></strong></li>
+          <li><span>WhatsApp</span><strong><a href="https://wa.me/5491172444566?text=Hola%20Matt!%20Vi%20las%20demos%20y%20quiero%20consultarte%20por%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener">11 7244-4566</a></strong></li>
+          <li><span>Modalidad</span><strong>100% remoto</strong></li>
+          <li><span>Respuesta</span><strong>Dentro de 24 h</strong></li>
+          <li><span>Alcance</span><strong>Diseño · Desarrollo · SEO</strong></li>
+        </ul>
+        <div class="contact-strip">
+          <span>Turnos, consultas y propuestas</span>
+          <a href="mailto:hello@mattdesigns.dev">Escribime →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta reveal">
+      <h2>¿Arrancamos con <em>tu sitio</em>?</h2>
+      <a class="btn btn-primary" href="mailto:hello@mattdesigns.dev?subject=Quiero%20un%20sitio%20web%20con%20MattDesigns">
+        Pedir presupuesto
+        <span class="btn-ico" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="MattDesigns — inicio">
+          <span class="brand-mark" aria-hidden="true">MD</span>
+          <span class="brand-text">
+            <strong>MattDesigns</strong>
+            <small>Diseño &amp; desarrollo web</small>
+          </span>
+        </a>
+        <p>Diseño y desarrollo sitios a medida para negocios que quieren crecer online. Rápido, responsive y con atención directa.</p>
+        <p class="footer-hand">Hecho a mano, con mate de por medio ☕</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Demos</h4>
+        <ul>
+          <li><a href="dentista/index.html" target="_blank" rel="noopener">Odontología</a></li>
+          <li><a href="estetica/index.html" target="_blank" rel="noopener">Medicina estética</a></li>
+          <li><a href="abogado/index.html" target="_blank" rel="noopener">Estudio jurídico</a></li>
+          <li><a href="kinesiologia/index.html" target="_blank" rel="noopener">Kinesiología</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#top">Inicio</a></li>
+          <li><a href="#demos">Demostraciones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:hello@mattdesigns.dev">hello@mattdesigns.dev</a></li>
+          <li><a href="https://wa.me/5491172444566?text=Hola%20Matt!%20Vi%20las%20demos%20y%20quiero%20consultarte%20por%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp · 11 7244-4566</a></li>
+          <li><a href="mailto:hello@mattdesigns.dev?subject=Quiero%20un%20sitio%20web%20con%20MattDesigns">Pedir presupuesto</a></li>
+          <li><a href="#demos">Ver las 4 demos</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 MattDesigns · Todos los derechos reservados.</span>
+      <span>Sitios demostrativos con fines de presentación.</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-cta" href="mailto:hello@mattdesigns.dev?subject=Quiero%20un%20sitio%20web%20con%20MattDesigns">
+  ¿Hacemos tu web? <span aria-hidden="true">→</span>
+</a>
+
+<script>
+  // Header con sombra al hacer scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Aparición de bloques al entrar en viewport
+  const revealItems = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealItems.forEach(el => observer.observe(el));
+  }
+
+  // Menú mobile accesible
+  const navToggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('primary-nav');
+  if (navToggle && nav) {
+    const closeNav = () => {
+      nav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        const firstLink = nav.querySelector('a');
+        if (firstLink) firstLink.focus({ preventScroll: true });
+      }
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!nav.classList.contains('is-open')) return;
+      if (!nav.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+    });
+  }
+</script>
+
+</body>
+</html>

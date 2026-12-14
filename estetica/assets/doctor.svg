@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760" role="img" aria-label="Retrato ilustrado de la Dra. Valentina Ríos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F0E7"/>
+      <stop offset="1" stop-color="#D9E3D6"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="35%" r="62%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDD3BF"/>
+      <stop offset="1" stop-color="#D8B29A"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFAF6"/>
+      <stop offset="1" stop-color="#E6E2D6"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3B31"/>
+      <stop offset="1" stop-color="#372B24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="760" fill="url(#bg)"/>
+  <circle cx="300" cy="304" r="248" fill="url(#halo)"/>
+  <circle cx="300" cy="304" r="212" fill="none" stroke="#3A5440" stroke-opacity=".14" stroke-width="1.5"/>
+  <circle cx="300" cy="304" r="238" fill="none" stroke="#3A5440" stroke-opacity=".08" stroke-width="1"/>
+
+  <path d="M38 660c84-26 146-84 178-168" fill="none" stroke="#3A5440" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+  <path d="M74 618c22-6 42-22 54-44" fill="none" stroke="#3A5440" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+  <path d="M562 660c-84-26-146-84-178-168" fill="none" stroke="#3A5440" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+  <path d="M526 618c-22-6-42-22-54-44" fill="none" stroke="#3A5440" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M96 760c0-118 84-200 204-200s204 82 204 200z" fill="url(#coat)"/>
+  <path d="M300 560c-30 0-56 6-78 17l36 183h84l36-183c-22-11-48-17-78-17z" fill="#C9D6C6"/>
+  <path d="M300 560c-16 0-30 2-44 6l44 74 44-74c-14-4-28-6-44-6z" fill="#3A5440" fill-opacity=".16"/>
+  <path d="M222 577l-36 8 60 175h40z" fill="#FFFFFF" fill-opacity=".55"/>
+  <path d="M378 577l36 8-60 175h-40z" fill="#FFFFFF" fill-opacity=".55"/>
+
+  <path d="M264 452h72v86c0 26-16 42-36 42s-36-16-36-42z" fill="#D8B29A"/>
+  <path d="M264 452h72v22c-24 16-48 16-72 0z" fill="#C79E86" fill-opacity=".55"/>
+
+  <ellipse cx="190" cy="342" rx="18" ry="29" fill="#DDBBA5"/>
+  <ellipse cx="410" cy="342" rx="18" ry="29" fill="#DDBBA5"/>
+
+  <ellipse cx="300" cy="328" rx="106" ry="130" fill="url(#skin)"/>
+
+  <path d="M300 168c-88 0-138 58-134 142 2 40 14 70 27 90 3-54 9-94 32-116 29-27 61-32 75-32s46 5 75 32c23 22 29 62 32 116 13-20 25-50 27-90 4-84-46-142-134-142z" fill="url(#hair)"/>
+  <circle cx="300" cy="158" r="45" fill="url(#hair)"/>
+  <path d="M232 250c22-16 52-22 68-22s46 6 68 22" fill="none" stroke="#5C4A3E" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M236 314c12-7 28-7 40-1" fill="none" stroke="#5C4A3E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M324 313c12-6 28-6 40 1" fill="none" stroke="#5C4A3E" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M242 342c10 7 26 7 36 0" fill="none" stroke="#4A3B31" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M322 342c10 7 26 7 36 0" fill="none" stroke="#4A3B31" stroke-width="3.5" stroke-linecap="round"/>
+
+  <path d="M300 336v40c0 7 7 11 14 8" fill="none" stroke="#C29A82" stroke-width="3" stroke-linecap="round"/>
+  <path d="M270 414c11-7 20-10 30-10s19 3 30 10c-8 14-19 21-30 21s-22-7-30-21z" fill="#B97A6E"/>
+  <path d="M270 414c11 4 20 6 30 6s19-2 30-6" fill="none" stroke="#9C5F56" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+
+  <circle cx="192" cy="376" r="5" fill="#3A5440"/>
+  <circle cx="408" cy="376" r="5" fill="#3A5440"/>
+
+  <path d="M214 300c-4-24 6-46 22-58" fill="none" stroke="#EBE7DF" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+</svg>

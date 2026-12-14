@@ -1,0 +1,21 @@
+{
+  "name": "Kinesiología Palermo – Centro de Rehabilitación",
+  "short_name": "Kinesio Palermo",
+  "description": "Kinesiología y rehabilitación en Palermo, CABA. Turnos por WhatsApp y atención de obras sociales.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0F766E",
+  "categories": ["health", "medical"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

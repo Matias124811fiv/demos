@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>MR Abogados | Estudio Jurídico Buenos Aires | Familia y Sucesiones</title>
+  <meta name="theme-color" content="#0a1828" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gradient:   linear-gradient(135deg, #0d2b4e 0%, #1a6080 45%, #c8882a 100%);
+      --gold:       #c8882a;
+      --gold-light: #e8a840;
+      --navy:       #0a1828;
+      --white:      #ffffff;
+      --bg:         #ffffff;
+      --bg2:        #f4f6f9;
+      --bg3:        #eaecf0;
+      --text:       #0a1828;
+      --text-dim:   rgba(10,24,40,0.55);
+      --border:     rgba(200,136,42,0.22);
+      --border-light: rgba(10,24,40,0.09);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 2px 20px rgba(10,24,40,0.07);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 38px; width: 38px; object-fit: contain;
+    }
+    .nav-logo-text {
+      font-size: 1.65rem; font-weight: 900; letter-spacing: -1px;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.4px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      padding: 0.55rem 1.5rem; border-radius: 6px;
+      background: var(--gradient); color: white !important; font-weight: 700 !important;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO (se mantiene oscuro con la foto) ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 640px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('banner.jpg');
+      background-size: cover; background-position: center 30%;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(8, 18, 32, 0.88) 0%,
+        rgba(13, 43, 78, 0.72) 45%,
+        rgba(10, 24, 40, 0.28) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      padding: 0 6%; padding-top: 80px; max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-block; margin-bottom: 1.2rem;
+      padding: 0.32rem 1.1rem; border-radius: 100px;
+      background: var(--gradient);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: white;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 5.2rem); color: white;
+      font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 1.4rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.08rem; color: rgba(255,255,255,0.78);
+      line-height: 1.78; max-width: 480px; margin-bottom: 2.2rem; font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 0.92rem 2.2rem; border-radius: 6px;
+      background: var(--gradient); color: white;
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-secondary {
+      padding: 0.92rem 2.2rem; border-radius: 6px;
+      border: 1.5px solid rgba(255,255,255,0.45); color: white;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.10); }
+
+    .gradient-bar { height: 4px; background: var(--gradient); }
+
+    /* ── NOSOTROS ── */
+    .about {
+      padding: 7rem 6%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+      background: var(--bg);
+    }
+
+    .about-img {
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(10,24,40,0.12);
+      border: 2px solid var(--gold);
+    }
+    .about-img img {
+      width: 100%; height: 560px;
+      object-fit: cover; object-position: top; display: block;
+    }
+
+    .label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.6rem; display: block;
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800;
+      line-height: 1.15; margin-bottom: 1.4rem; letter-spacing: -0.5px; color: var(--text);
+    }
+    .about-text p { color: var(--text-dim); line-height: 1.85; margin-bottom: 1rem; font-size: 0.97rem; }
+
+    .stats {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid var(--border-light);
+    }
+    .stat-num {
+      font-size: 2rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.1rem; }
+
+    /* ── EQUIPO ── */
+    .team { padding: 7rem 6%; background: var(--bg2); }
+
+    .section-head { text-align: center; margin-bottom: 4rem; }
+    .section-head h2 {
+      font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800;
+      letter-spacing: -0.5px; margin-top: 0.5rem; color: var(--text);
+    }
+    .section-head p { color: var(--text-dim); font-size: 0.97rem; margin-top: 0.8rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+    .team-card {
+      background: var(--bg); border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 20px rgba(10,24,40,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(200,136,42,0.15);
+    }
+    .team-card img {
+      width: 100%; height: 380px;
+      object-fit: cover; object-position: top; display: block;
+    }
+    .team-avatar {
+      width: 100%; height: 300px;
+      background: linear-gradient(150deg, #0d2b4e 0%, #14486b 55%, #1a6080 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .team-avatar::before {
+      content: '⚖';
+      position: absolute; right: -1.5rem; bottom: -2.5rem;
+      font-size: 11rem; opacity: 0.08; color: white;
+    }
+    .team-avatar span {
+      width: 110px; height: 110px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--gold);
+      background: rgba(255,255,255,0.06);
+      font-size: 2.6rem; font-weight: 900; letter-spacing: 1px;
+      color: var(--gold-light);
+    }
+    .team-info { padding: 1.8rem; }
+    .team-info h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--text); }
+    .team-role {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .team-info p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.7; margin-top: 0.8rem; }
+
+    /* ── SERVICIOS ── */
+    .services { padding: 7rem 6%; background: var(--bg); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+
+    .service-card {
+      padding: 2.2rem; border-radius: 14px;
+      background: var(--bg2); border: 1px solid var(--border-light);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(200,136,42,0.10);
+    }
+    .service-icon { font-size: 2.2rem; margin-bottom: 1.1rem; display: block; }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+    .service-card p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── CONTACTO ── */
+    .contact {
+      padding: 7rem 6%; background: var(--bg2);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    }
+
+    .contact-info h2 { font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 800; margin-bottom: 1.2rem; letter-spacing: -0.5px; color: var(--text); }
+    .contact-info > p { color: var(--text-dim); line-height: 1.8; margin-bottom: 2rem; font-size: 0.97rem; }
+
+    .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem; }
+    .contact-detail-icon {
+      width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+      background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contact-detail-text strong { display: block; font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.1rem; }
+    .contact-detail-text span { font-size: 0.95rem; color: var(--text); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%; padding: 0.9rem 1.1rem;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.93rem;
+      transition: border-color 0.2s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(10,24,40,0.35); }
+    .contact-form input:focus,
+    .contact-form textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,136,42,0.10); }
+    .contact-form textarea { height: 130px; resize: vertical; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 6% 6.5rem; background: var(--navy);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { color: rgba(255,255,255,0.35); font-size: 0.83rem; }
+    .footer-logo {
+      font-size: 1.2rem; font-weight: 900;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ── WHATSAPP FLOTANTE ── */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      display: flex; align-items: center; gap: 0.75rem;
+      background: #25d366; color: white;
+      padding: 0.75rem 1.3rem; border-radius: 50px;
+      text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.55);
+    }
+    .whatsapp-float svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal       { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in-view { opacity: 1; transform: none; }
+    .reveal-left  { opacity: 0; transform: translateX(-44px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-left.in-view { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(44px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-right.in-view { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.10s; }
+    .reveal-d2 { transition-delay: 0.20s; }
+    .reveal-d3 { transition-delay: 0.30s; }
+    .reveal-d4 { transition-delay: 0.40s; }
+    .reveal-d5 { transition-delay: 0.50s; }
+
+    /* ── HAMBURGER MÓVIL ── */
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 101; }
+    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem;
+      transform: translateY(-100%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a { font-size: 1.5rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.5px; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .m-cta { background: var(--gradient); color: white !important; padding: 0.9rem 2.5rem; border-radius: 8px; margin-top: 0.5rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about, .contact { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img { order: -1; }
+      .about-img img { height: 380px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats { flex-wrap: wrap; gap: 1.5rem; }
+      footer { flex-direction: column; text-align: center; }
+      .whatsapp-float span { display: none; }
+      .whatsapp-float { padding: 0.85rem; border-radius: 50%; }
+    }
+  </style>
+  <link rel="stylesheet" href="../demo-notice.css">
+</head>
+<body>
+
+<!-- Aviso de demostración -->
+<div class="demo-notice" id="demoNotice" role="alert">
+  <div class="demo-notice-inner">
+    <span class="demo-notice-badge">Demo</span>
+    <p class="demo-notice-text">
+      Este sitio es una <strong>demostración de venta</strong>. No se busca suplantar la identidad de ninguna persona, profesional ni marca. El teléfono, la dirección y los datos de contacto son ficticios.
+    </p>
+    <button class="demo-notice-close" type="button" aria-label="Cerrar aviso">&times;</button>
+  </div>
+</div>
+<script src="../demo-notice.js"></script>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-text">MR Abogados</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="login.html">Portal clientes</a></li>
+      <li><a href="reservas.html" class="nav-cta">Reservar turno</a></li>
+    </ul>
+    <button class="nav-burger" id="nav-burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
+    <a href="#equipo" onclick="closeMobileMenu()">Equipo</a>
+    <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+    <a href="login.html" onclick="closeMobileMenu()">Portal clientes</a>
+    <a href="reservas.html" class="m-cta" onclick="closeMobileMenu()">Reservar turno</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-badge reveal">Estudio Jurídico · Buenos Aires</span>
+      <h1 class="reveal reveal-d1">Tu defensa<br/>en manos<br/><span>expertas.</span></h1>
+      <p class="reveal reveal-d2">Estrategias que encajan con tu realidad. Más de 10 años de trayectoria en Familia y Sucesiones.</p>
+      <div class="hero-btns reveal reveal-d3">
+        <a href="reservas.html" class="btn-primary">Consulta gratuita</a>
+        <a href="#nosotros" class="btn-secondary">Conocernos</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-bar"></div>
+
+  <!-- NOSOTROS -->
+  <section class="about" id="nosotros">
+    <div class="about-img reveal-left">
+      <img src="https://placehold.co/800x1000/1a6080/ffffff?text=Equipo+MR+Abogados" alt="Equipo MR Abogados" />
+    </div>
+    <div class="about-text reveal-right">
+      <span class="label">Sobre nosotros</span>
+      <h2>Un estudio comprometido con tus derechos</h2>
+      <p>Somos Martínez & Rodríguez Abogados, un estudio jurídico enfocado en brindar soluciones legales efectivas y estratégicas para cada cliente.</p>
+      <p>Nuestro equipo trabaja con dedicación y transparencia, acompañando a cada persona y empresa en cada etapa del proceso legal, desde la consulta inicial hasta la resolución definitiva.</p>
+      <p>Creemos que el acceso a una defensa de calidad es un derecho fundamental. Por eso, nos comprometemos a ofrecer el mejor asesoramiento jurídico con un trato cercano y personalizado.</p>
+      <div class="stats">
+        <div>
+          <div class="stat-num">+10</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div>
+          <div class="stat-num">+100</div>
+          <div class="stat-label">Casos resueltos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="team" id="equipo">
+    <div class="section-head reveal">
+      <span class="label">Nuestros profesionales</span>
+      <h2>El equipo</h2>
+      <p>Abogados con experiencia, vocación de servicio y compromiso con cada caso.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-d1">
+        <div class="team-avatar" role="img" aria-label="Dr. Rodríguez"><span>R</span></div>
+        <div class="team-info">
+          <h3>Dr. Rodríguez</h3>
+          <span class="team-role">Abogado · Sucesiones</span>
+          <p>Especialista en sucesiones y planificación patrimonial. Más de 10 años de trayectoria acompañando a familias y empresas con estrategias que encajan con cada realidad.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-d2">
+        <div class="team-avatar" role="img" aria-label="Dra. Martínez"><span>M</span></div>
+        <div class="team-info">
+          <h3>Dra. Martínez</h3>
+          <span class="team-role">Abogada · Derecho de Familia</span>
+          <p>Especialista en derecho de familia con más de 10 años de trayectoria. Brinda soluciones cercanas y estratégicas adaptadas a la realidad de cada cliente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="section-head reveal">
+      <span class="label">¿En qué te ayudamos?</span>
+      <h2>Áreas de práctica</h2>
+      <p>Cubrimos todas las áreas del derecho que necesitás, con soluciones adaptadas a tu situación.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">⚖️</span>
+        <h3>Derecho Civil</h3>
+        <p>Contratos, responsabilidad civil, daños y perjuicios, sucesiones y todo tipo de reclamos civiles.</p>
+      </div>
+      <div class="service-card reveal reveal-d1">
+        <span class="service-icon">👨‍👩‍👧</span>
+        <h3>Derecho de Familia</h3>
+        <p>Divorcios, alimentos, guarda y tenencia, adopciones y régimen de visitas.</p>
+      </div>
+      <div class="service-card reveal reveal-d2">
+        <span class="service-icon">📋</span>
+        <h3>Asesoramiento Corporativo</h3>
+        <p>Constitución de sociedades, contratos comerciales y consultoría legal para empresas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="contact-info reveal-left">
+      <span class="label">Ponete en contacto</span>
+      <h2>Hablemos de tu caso</h2>
+      <p>La primera consulta es sin cargo. Escribinos y te respondemos a la brevedad.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Dirección</strong>
+          <span>Av. Corrientes 2450, Piso 6 Oficina 12, Buenos Aires</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text">
+          <strong>WhatsApp</strong>
+          <span>+54 11 3322-4455</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>contacto@estudiomrabogados.com</span>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form reveal-right" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="Nombre" />
+        <input type="text" placeholder="Apellido" />
+      </div>
+      <input type="email" placeholder="Correo electrónico" />
+      <input type="tel" placeholder="Teléfono (opcional)" />
+      <textarea placeholder="Contanos brevemente tu consulta..."></textarea>
+      <button type="submit" class="btn-primary">Enviar consulta</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">MR Abogados</span>
+    <p>© 2025 Martínez & Rodríguez Abogados · Av. Corrientes 2450 P6 Of.12, Buenos Aires</p>
+  </footer>
+
+  <script>
+    (function () {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+    })();
+  </script>
+
+  <script>
+    const burger = document.getElementById('nav-burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function closeMobileMenu() {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+  </script>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/5491133224455" target="_blank" class="whatsapp-float" title="Consultanos por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span>Consultanos</span>
+  </a>
+
+  <a href="../" aria-label="Volver al portafolio de MattDesigns" style="position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.9);color:#fff;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)">← MattDesigns</a>
+</body>
+</html>

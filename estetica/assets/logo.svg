@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Lumen Estética — Dra. Valentina Ríos">
+  <circle cx="60" cy="60" r="58" fill="#3A5440"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#EBE7DF" stroke-opacity=".32" stroke-width="1"/>
+  <path d="M60 14c8 9 8 20 0 28-8-8-8-19 0-28z" fill="#EBE7DF" fill-opacity=".55"/>
+  <path d="M47 26c10 3 16 12 16 23-11-1-19-9-16-23z" fill="#EBE7DF" fill-opacity=".28"/>
+  <path d="M73 26c-10 3-16 12-16 23 11-1 19-9 16-23z" fill="#EBE7DF" fill-opacity=".28"/>
+  <text x="60" y="70" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" letter-spacing="1.5" fill="#EBE7DF">VR</text>
+  <text x="60" y="89" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="7" letter-spacing="3.4" fill="#EBE7DF" fill-opacity=".78">ESTÉTICA</text>
+</svg>

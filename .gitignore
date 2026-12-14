@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Builds locales
+kinesiologia-source/dist/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Variables de entorno
+.env
+.env.*

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /estetica/
+Allow: /estetica/index.html
+Allow: /estetica/tratamientos.html
+Allow: /estetica/capacitaciones.html
+Disallow: /estetica/login.html
+Disallow: /estetica/portal.html
+Disallow: /.claude/
+
+Sitemap: https://mattdesigns.com/estetica/sitemap.xml

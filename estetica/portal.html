@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pacientes — Dra. Valentina Ríos</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://mattdesigns.com/estetica/portal.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-200: #5DCAA5;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --teal-900: #04342C;
+    --gray-50: #F7F6F3;
+    --gray-100: #EDEBE4;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --white: #FFFFFF;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ===== LOGIN ===== */
+  #login-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-left {
+    background: var(--teal-800);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-left::before {
+    content: '';
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    bottom: -120px; right: -100px;
+    animation: floatA 9s ease-in-out infinite;
+  }
+
+  .login-left::after {
+    content: '';
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    top: -60px; left: -60px;
+    animation: floatB 12s ease-in-out infinite;
+  }
+
+  @keyframes floatA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(-18px, -22px) scale(1.03); }
+    66%       { transform: translate(14px, -10px) scale(0.97); }
+  }
+
+  @keyframes floatB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    40%       { transform: translate(20px, 16px) scale(1.04); }
+    75%       { transform: translate(-10px, 24px) scale(0.96); }
+  }
+
+  .login-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .login-brand-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-400);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .login-brand-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.2px;
+  }
+
+  .login-headline {
+    position: relative; z-index: 1;
+  }
+
+  .login-headline h1 {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    color: var(--white);
+    line-height: 1.2;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .login-headline p {
+    color: var(--teal-100);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.7;
+  }
+
+  .login-stats {
+    display: flex; gap: 2rem; position: relative; z-index: 1;
+  }
+
+  .login-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .login-stat-label {
+    font-size: 12px;
+    color: var(--teal-100);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  .login-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: var(--white);
+  }
+
+  .login-form-wrap {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .login-form-wrap h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+    color: var(--gray-800);
+  }
+
+  .login-form-wrap > p {
+    color: var(--gray-600);
+    font-size: 14px;
+    margin-bottom: 2rem;
+  }
+
+  .field-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .field-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+
+  .field-group input:focus {
+    border-color: var(--teal-400);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--teal-600);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--teal-800); }
+  .btn-primary:active { transform: scale(0.99); }
+
+  .login-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 1.5rem;
+  }
+
+  /* ===== APP SHELL ===== */
+  #app-screen {
+    display: none;
+    min-height: 100vh;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 64px 1fr;
+  }
+
+  #app-screen.active {
+    display: grid;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    grid-column: 1 / -1;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .topbar-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--teal-800);
+  }
+
+  .topbar-brand-dot {
+    width: 28px; height: 28px;
+    background: var(--teal-800);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .topbar-user {
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+  }
+
+  .topbar-avatar {
+    width: 34px; height: 34px;
+    background: var(--teal-50);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--teal-600);
+    border: 1px solid var(--teal-100);
+  }
+
+  .topbar-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+
+  .topbar-logout {
+    font-size: 13px;
+    color: var(--gray-400);
+    cursor: pointer;
+    margin-left: 1rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s;
+    border: none; background: none; font-family: var(--font-body);
+  }
+
+  .topbar-logout:hover { background: var(--gray-100); color: var(--gray-800); }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--gray-100);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sidebar-section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray-600);
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-item:hover { background: var(--gray-50); color: var(--gray-800); }
+
+  .nav-item.active {
+    background: var(--teal-50);
+    color: var(--teal-600);
+    font-weight: 500;
+  }
+
+  .nav-item.active .nav-icon { color: var(--teal-600); }
+
+  .nav-icon {
+    font-size: 18px;
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--teal-400);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+    padding: 2rem 2.5rem;
+    overflow-y: auto;
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--gray-800);
+    line-height: 1.2;
+  }
+
+  .page-header p {
+    color: var(--gray-600);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* ===== DASHBOARD ===== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-card-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-400);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .stat-card-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--gray-800);
+    line-height: 1;
+  }
+
+  .stat-card-sub {
+    font-size: 12px;
+    color: var(--teal-400);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .stat-card.accent {
+    background: var(--teal-800);
+    border-color: var(--teal-800);
+  }
+
+  .stat-card.accent .stat-card-label,
+  .stat-card.accent .stat-card-sub { color: var(--teal-100); }
+  .stat-card.accent .stat-card-value { color: var(--white); }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .dash-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dash-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-50);
+  }
+
+  .upcoming-item:last-child { border-bottom: none; }
+
+  .upcoming-date-box {
+    background: var(--teal-50);
+    border: 1px solid var(--teal-100);
+    border-radius: var(--radius-sm);
+    width: 46px; height: 46px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .upcoming-day { font-size: 17px; font-weight: 500; color: var(--teal-600); line-height: 1; }
+  .upcoming-month { font-size: 10px; font-weight: 500; color: var(--teal-400); letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .upcoming-info-title { font-size: 14px; font-weight: 500; color: var(--gray-800); }
+  .upcoming-info-sub { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .chip-teal { background: var(--teal-50); color: var(--teal-600); }
+  .chip-gray { background: var(--gray-100); color: var(--gray-600); }
+  .chip-amber { background: #FAEEDA; color: #854F0B; }
+
+  .msg-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-50);
+  }
+
+  .msg-item:last-child { border-bottom: none; }
+
+  .msg-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .msg-preview { font-size: 13px; color: var(--gray-600); margin-top: 2px; }
+  .msg-time { font-size: 11px; color: var(--gray-400); margin-left: auto; white-space: nowrap; }
+  .msg-unread { font-weight: 500; color: var(--gray-800); }
+
+  /* ===== TURNOS ===== */
+  .section-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+    gap: 0.75rem;
+  }
+
+  .btn-secondary {
+    padding: 9px 18px;
+    background: var(--white);
+    color: var(--gray-800);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-secondary:hover { background: var(--gray-50); }
+
+  .btn-teal {
+    padding: 9px 18px;
+    background: var(--teal-600);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-teal:hover { background: var(--teal-800); }
+
+  .table-wrap {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  tbody tr { border-bottom: 1px solid var(--gray-50); transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--gray-50); }
+  tbody td { padding: 13px 16px; color: var(--gray-800); vertical-align: middle; }
+  tbody td:first-child { font-weight: 500; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gray-800);
+  }
+
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    font-size: 20px; color: var(--gray-400);
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: var(--radius-sm);
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover { background: var(--gray-100); }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .modal-grid .field-group.full { grid-column: 1 / -1; }
+
+  select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+  }
+
+  select:focus {
+    border-color: var(--teal-400);
+    box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+  }
+
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+  }
+
+  textarea:focus {
+    border-color: var(--teal-400);
+    box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+  }
+
+  .modal-footer {
+    display: flex; justify-content: flex-end; gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  /* ===== HISTORIAL ===== */
+  .timeline-wrap { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1px 1fr;
+    gap: 0 1.5rem;
+    position: relative;
+  }
+
+  .timeline-date-col {
+    text-align: right;
+    padding: 1.5rem 0;
+  }
+
+  .timeline-date-main { font-size: 14px; font-weight: 500; color: var(--gray-800); }
+  .timeline-date-year { font-size: 12px; color: var(--gray-400); }
+
+  .timeline-line {
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 12px; height: 12px;
+    background: var(--teal-400);
+    border-radius: 50%;
+    margin-top: 1.7rem;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 3px var(--teal-50);
+  }
+
+  .timeline-connector {
+    flex: 1;
+    width: 1px;
+    background: var(--gray-100);
+    margin-top: 4px;
+  }
+
+  .timeline-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .timeline-card-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-card-title { font-size: 15px; font-weight: 500; color: var(--gray-800); }
+  .timeline-card-doctor { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+  .timeline-card-body {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.7;
+  }
+
+  .timeline-card-tags {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  }
+
+  /* ===== ESTUDIOS ===== */
+  .estudios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .estudio-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+
+  .estudio-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .estudio-card-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .estudio-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-50);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .estudio-card-title { font-size: 14px; font-weight: 500; color: var(--gray-800); margin-bottom: 4px; }
+  .estudio-card-date { font-size: 12px; color: var(--gray-400); }
+
+  .estudio-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--gray-50);
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  .btn-link {
+    background: none; border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal-600);
+    padding: 0; display: flex; align-items: center; gap: 4px;
+  }
+
+  .btn-link:hover { color: var(--teal-800); }
+
+  /* ===== MENSAJES ===== */
+  .mensajes-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.25rem;
+    height: calc(100vh - 200px);
+    min-height: 500px;
+  }
+
+  .msg-list-panel {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    overflow-y: auto;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .msg-list-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .msg-thread-item {
+    padding: 12px 1.25rem;
+    border-bottom: 1px solid var(--gray-50);
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .msg-thread-item:hover { background: var(--gray-50); }
+  .msg-thread-item.active { background: var(--teal-50); }
+
+  .msg-thread-info { flex: 1; min-width: 0; }
+  .msg-thread-from { font-size: 13px; font-weight: 500; color: var(--gray-800); }
+  .msg-thread-prev { font-size: 12px; color: var(--gray-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .msg-thread-time { font-size: 11px; color: var(--gray-400); white-space: nowrap; }
+
+  .unread-dot {
+    width: 7px; height: 7px;
+    background: var(--teal-400);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .chat-panel {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .chat-avatar {
+    width: 36px; height: 36px;
+    background: var(--teal-50);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500;
+    color: var(--teal-600);
+    border: 1px solid var(--teal-100);
+  }
+
+  .chat-name { font-size: 14px; font-weight: 500; }
+  .chat-status { font-size: 12px; color: var(--teal-400); margin-top: 1px; }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 12px;
+    background: var(--gray-50);
+  }
+
+  .bubble-wrap { display: flex; gap: 8px; }
+  .bubble-wrap.sent { flex-direction: row-reverse; }
+
+  .bubble-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  .bubble {
+    max-width: 66%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .bubble.received {
+    background: var(--white);
+    color: var(--gray-800);
+    border: 1px solid var(--gray-100);
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble.sent {
+    background: var(--teal-600);
+    color: var(--white);
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble-time {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 4px;
+    padding: 0 4px;
+  }
+
+  .bubble-wrap.sent .bubble-time { text-align: right; }
+
+  .chat-input-bar {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--gray-100);
+    display: flex; gap: 0.75rem; align-items: flex-end;
+  }
+
+  .chat-input {
+    flex: 1;
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    padding: 9px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    background: var(--gray-50);
+    resize: none;
+    min-height: 38px;
+    max-height: 100px;
+    line-height: 1.5;
+  }
+
+  .chat-input:focus { border-color: var(--teal-400); background: var(--white); }
+
+  .chat-send {
+    width: 38px; height: 38px;
+    background: var(--teal-600);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--white);
+  }
+
+  .chat-send:hover { background: var(--teal-800); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--gray-800);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    box-shadow: var(--shadow-md);
+    z-index: 300;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    /* App shell: columna única, topbar + contenido + bottom nav */
+    #app-screen {
+      grid-template-columns: 1fr;
+      grid-template-rows: 56px 1fr auto;
+    }
+
+    .topbar {
+      padding: 0 1rem;
+    }
+
+    .topbar-name { display: none; }
+
+    /* Sidebar se convierte en barra de navegación inferior */
+    .sidebar {
+      grid-row: 3;
+      grid-column: 1;
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.4rem 0.5rem;
+      border-right: none;
+      border-top: 1px solid var(--gray-100);
+      position: sticky;
+      bottom: 0;
+      background: var(--white);
+      z-index: 50;
+      gap: 0;
+    }
+
+    .sidebar-section-label { display: none; }
+
+    .nav-item {
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      font-size: 0;
+      min-width: 0;
+      flex: 1;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .nav-icon { font-size: 22px; width: auto; }
+
+    .nav-badge {
+      position: absolute;
+      top: 2px;
+      right: 8px;
+      font-size: 9px;
+      padding: 1px 5px;
+      display: block;
+    }
+
+    .nav-item { position: relative; }
+
+    /* Contenido principal */
+    .main-content {
+      padding: 1.25rem 1rem;
+      padding-bottom: 1rem;
+    }
+
+    /* Grids de 2 columnas → 1 columna */
+    .dash-grid { grid-template-columns: 1fr; }
+    .mensajes-layout {
+      grid-template-columns: 1fr;
+      height: auto;
+      min-height: unset;
+    }
+    .msg-list-panel { max-height: 200px; }
+    .chat-panel { min-height: 400px; }
+
+    /* Timeline simplificado */
+    .timeline-item { grid-template-columns: 80px 1px 1fr; gap: 0 1rem; }
+
+    /* Stats: 2 columnas en móvil */
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Modal ocupa pantalla completa en móvil */
+    .modal { max-width: calc(100vw - 2rem); padding: 1.5rem; }
+    .modal-grid { grid-template-columns: 1fr; }
+    .modal-grid .field-group.full { grid-column: 1; }
+
+    /* Tabla con scroll horizontal */
+    .table-wrap { overflow-x: auto; }
+    table { min-width: 500px; }
+
+  }
+
+  @media (max-width: 400px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .nav-item { padding: 5px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== APP ===== -->
+<div id="app-screen" class="active">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-brand-dot">✦</div>
+      Portal del Paciente
+    </div>
+    <div style="display:flex;align-items:center;">
+      <div class="topbar-user">
+        <div class="topbar-avatar">LM</div>
+        <div class="topbar-name">Lucía Méndez</div>
+      </div>
+      <button class="topbar-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <span class="sidebar-section-label">Principal</span>
+    <button class="nav-item active" onclick="goTo('dashboard', this)">
+      <span class="nav-icon">🏠</span> Inicio
+    </button>
+    <span class="sidebar-section-label">Mi estética</span>
+    <button class="nav-item" onclick="goTo('turnos', this)">
+      <span class="nav-icon">📅</span> Turnos
+      <span class="nav-badge">2</span>
+    </button>
+    <button class="nav-item" onclick="goTo('historial', this)">
+      <span class="nav-icon">📋</span> Historial de tratamientos
+    </button>
+    <button class="nav-item" onclick="goTo('estudios', this)">
+      <span class="nav-icon">🖼️</span> Fotos y documentos
+    </button>
+    <span class="sidebar-section-label">Comunicación</span>
+    <button class="nav-item" onclick="goTo('mensajes', this)">
+      <span class="nav-icon">💬</span> Mensajes
+      <span class="nav-badge">1</span>
+    </button>
+  </nav>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h2>Buenos días, Lucía 👋</h2>
+        <p>Acá tenés un resumen de tu actividad reciente.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card accent">
+          <div class="stat-card-label">Próximo turno</div>
+          <div class="stat-card-value">12 Jun</div>
+          <div class="stat-card-sub">Botox · 10:00 hs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Documentos</div>
+          <div class="stat-card-value">3</div>
+          <div class="stat-card-sub">disponibles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Tratamientos</div>
+          <div class="stat-card-value">5</div>
+          <div class="stat-card-sub">en el último año</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Mensajes</div>
+          <div class="stat-card-value">1</div>
+          <div class="stat-card-sub">sin leer</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-title">📅 Próximos turnos</div>
+          <div class="upcoming-item">
+            <div class="upcoming-date-box">
+              <div class="upcoming-day">12</div>
+              <div class="upcoming-month">Jun</div>
+            </div>
+            <div style="flex:1;">
+              <div class="upcoming-info-title">Toxina botulínica</div>
+              <div class="upcoming-info-sub">Dra. Valentina Ríos · 10:00 hs</div>
+            </div>
+            <span class="chip chip-teal">Confirmado</span>
+          </div>
+          <div class="upcoming-item">
+            <div class="upcoming-date-box">
+              <div class="upcoming-day">28</div>
+              <div class="upcoming-month">Jun</div>
+            </div>
+            <div style="flex:1;">
+              <div class="upcoming-info-title">Seguimiento Rinolips</div>
+              <div class="upcoming-info-sub">Dra. Valentina Ríos · 11:00 hs</div>
+            </div>
+            <span class="chip chip-amber">Pendiente</span>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">💬 Últimos mensajes</div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:#E1F5EE;color:#0F6E56;">VR</div>
+            <div style="flex:1;min-width:0;">
+              <div class="msg-unread" style="font-size:13px;">Dra. Valentina Ríos</div>
+              <div class="msg-preview">Las fotos post-tratamiento quedaron muy bien...</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+              <div class="msg-time">Hoy</div>
+              <div class="unread-dot"></div>
+            </div>
+          </div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:#F1EFE8;color:#5F5E5A;">RE</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;color:var(--gray-800);">Recepción</div>
+              <div class="msg-preview">Recordatorio: turno el miércoles 12 de...</div>
+            </div>
+            <div class="msg-time">Ayer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TURNOS -->
+    <section id="page-turnos" class="page">
+      <div class="page-header">
+        <h2>Mis turnos</h2>
+        <p>Gestioná tus consultas y citas.</p>
+      </div>
+      <div class="section-actions">
+        <button class="btn-teal" onclick="document.getElementById('modal-turno').classList.add('open')">+ Solicitar turno</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tratamiento</th>
+              <th>Médico</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12 Jun 2025<br><span style="font-size:12px;color:var(--gray-400);font-weight:400;">10:00 hs</span></td>
+              <td>Toxina botulínica</td>
+              <td>Dra. Valentina Ríos</td>
+              <td><span class="chip chip-teal">Confirmado</span></td>
+              <td><button class="btn-link" onclick="showToast('Turno cancelado')">Cancelar</button></td>
+            </tr>
+            <tr>
+              <td>28 Jun 2025<br><span style="font-size:12px;color:var(--gray-400);font-weight:400;">11:00 hs</span></td>
+              <td>Seguimiento Rinolips</td>
+              <td>Dra. Valentina Ríos</td>
+              <td><span class="chip chip-amber">Pendiente</span></td>
+              <td><button class="btn-link" onclick="showToast('Turno cancelado')">Cancelar</button></td>
+            </tr>
+            <tr>
+              <td>03 Apr 2025<br><span style="font-size:12px;color:var(--gray-400);font-weight:400;">09:30 hs</span></td>
+              <td>Relleno labial</td>
+              <td>Dra. Valentina Ríos</td>
+              <td><span class="chip chip-gray">Completado</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>18 Feb 2025<br><span style="font-size:12px;color:var(--gray-400);font-weight:400;">11:00 hs</span></td>
+              <td>Rinomodelación</td>
+              <td>Dra. Valentina Ríos</td>
+              <td><span class="chip chip-gray">Completado</span></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="page-historial" class="page">
+      <div class="page-header">
+        <h2>Historial de tratamientos</h2>
+        <p>Registro de tus procedimientos y seguimientos.</p>
+      </div>
+      <div class="timeline-wrap">
+        <div class="timeline-item">
+          <div class="timeline-date-col">
+            <div class="timeline-date-main">3 Apr</div>
+            <div class="timeline-date-year">2025</div>
+          </div>
+          <div class="timeline-line">
+            <div class="timeline-dot"></div>
+            <div class="timeline-connector"></div>
+          </div>
+          <div>
+            <div class="timeline-card">
+              <div class="timeline-card-head">
+                <div>
+                  <div class="timeline-card-title">Relleno labial con ácido hialurónico</div>
+                  <div class="timeline-card-doctor">Dra. Valentina Ríos · Medicina Estética</div>
+                </div>
+                <span class="chip chip-gray">Completado</span>
+              </div>
+              <div class="timeline-card-body">
+                Aplicación de ácido hialurónico en labio superior e inferior para aumento de volumen y definición del contorno. Técnica de microinyecciones. Sin hematomas significativos. Resultado natural y armónico. Próximo control en 3 semanas.
+              </div>
+              <div class="timeline-card-tags">
+                <span class="chip chip-gray">Labios</span>
+                <span class="chip chip-gray">Ácido hialurónico</span>
+                <span class="chip chip-gray">1 ml</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date-col">
+            <div class="timeline-date-main">18 Feb</div>
+            <div class="timeline-date-year">2025</div>
+          </div>
+          <div class="timeline-line">
+            <div class="timeline-dot"></div>
+            <div class="timeline-connector"></div>
+          </div>
+          <div>
+            <div class="timeline-card">
+              <div class="timeline-card-head">
+                <div>
+                  <div class="timeline-card-title">Rinomodelación</div>
+                  <div class="timeline-card-doctor">Dra. Valentina Ríos · Medicina Estética</div>
+                </div>
+                <span class="chip chip-teal">Excelente resultado</span>
+              </div>
+              <div class="timeline-card-body">
+                Corrección de dorso nasal y proyección de punta con relleno de ácido hialurónico. Resultado inmediato, simétrico y natural. Sin tiempo de recuperación. Duración estimada del procedimiento: 12-18 meses.
+              </div>
+              <div class="timeline-card-tags">
+                <span class="chip chip-gray">Rinomodelación</span>
+                <span class="chip chip-gray">Sin cirugía</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date-col">
+            <div class="timeline-date-main">10 Oct</div>
+            <div class="timeline-date-year">2024</div>
+          </div>
+          <div class="timeline-line">
+            <div class="timeline-dot"></div>
+            <div class="timeline-connector"></div>
+          </div>
+          <div>
+            <div class="timeline-card">
+              <div class="timeline-card-head">
+                <div>
+                  <div class="timeline-card-title">Toxina botulínica · Tercio superior</div>
+                  <div class="timeline-card-doctor">Dra. Valentina Ríos · Medicina Estética</div>
+                </div>
+                <span class="chip chip-teal">Excelente resultado</span>
+              </div>
+              <div class="timeline-card-body">
+                Aplicación de toxina botulínica en frente, entrecejo y patas de gallo. Dosis personalizada según musculatura. Efecto visible a los 7 días. Resultado natural con plena movilidad facial conservada.
+              </div>
+              <div class="timeline-card-tags">
+                <span class="chip chip-gray">Botox</span>
+                <span class="chip chip-gray">Tercio superior</span>
+                <span class="chip chip-gray">Control a los 15 días</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTUDIOS / FOTOS -->
+    <section id="page-estudios" class="page">
+      <div class="page-header">
+        <h2>Fotos y documentos</h2>
+        <p>Tus fotos pre/post tratamiento y consentimientos firmados.</p>
+      </div>
+      <div class="estudios-grid">
+        <div class="estudio-card" onclick="showToast('Abriendo imagen...')">
+          <div class="estudio-card-top">
+            <div>
+              <div class="estudio-card-title">Fotos pre/post · Relleno labial</div>
+              <div class="estudio-card-date">3 Apr 2025 · Dra. Valentina Ríos</div>
+            </div>
+            <div class="estudio-icon">📸</div>
+          </div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.6;">
+            Registro fotográfico antes y después del tratamiento de relleno labial. Comparativa frontal y lateral.
+          </div>
+          <div class="estudio-card-footer">
+            <span class="chip chip-teal">Disponible</span>
+            <button class="btn-link">Ver fotos →</button>
+          </div>
+        </div>
+        <div class="estudio-card" onclick="showToast('Abriendo imagen...')">
+          <div class="estudio-card-top">
+            <div>
+              <div class="estudio-card-title">Fotos pre/post · Rinomodelación</div>
+              <div class="estudio-card-date">18 Feb 2025 · Dra. Valentina Ríos</div>
+            </div>
+            <div class="estudio-icon">📸</div>
+          </div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.6;">
+            Registro fotográfico de rinomodelación. Vistas frontal, lateral derecha e izquierda y tres cuartos.
+          </div>
+          <div class="estudio-card-footer">
+            <span class="chip chip-teal">Disponible</span>
+            <button class="btn-link">Ver fotos →</button>
+          </div>
+        </div>
+        <div class="estudio-card" onclick="showToast('Descargando PDF...')">
+          <div class="estudio-card-top">
+            <div>
+              <div class="estudio-card-title">Consentimiento informado</div>
+              <div class="estudio-card-date">10 Oct 2024 · Firmado digitalmente</div>
+            </div>
+            <div class="estudio-icon">📄</div>
+          </div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.6;">
+            Consentimiento informado para aplicación de toxina botulínica. Firmado y archivado correctamente.
+          </div>
+          <div class="estudio-card-footer">
+            <span class="chip chip-gray">Firmado</span>
+            <button class="btn-link">Ver PDF →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENSAJES -->
+    <section id="page-mensajes" class="page">
+      <div class="page-header">
+        <h2>Mensajes</h2>
+        <p>Comunicación directa con el consultorio.</p>
+      </div>
+      <div class="mensajes-layout">
+        <div class="msg-list-panel">
+          <div class="msg-list-header">Conversaciones</div>
+          <div class="msg-thread-item active" onclick="selectThread(this, 'thread-doc')">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--teal-50);border:1px solid var(--teal-100);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--teal-600);flex-shrink:0;">VR</div>
+            <div class="msg-thread-info">
+              <div class="msg-thread-from">Dra. Valentina Ríos</div>
+              <div class="msg-thread-prev">Las fotos post quedaron muy bien</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+              <div class="msg-thread-time">Hoy</div>
+              <div class="unread-dot"></div>
+            </div>
+          </div>
+          <div class="msg-thread-item" onclick="selectThread(this, 'thread-rec')">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--gray-600);flex-shrink:0;">RE</div>
+            <div class="msg-thread-info">
+              <div class="msg-thread-from">Recepción</div>
+              <div class="msg-thread-prev">Recordatorio de turno para el...</div>
+            </div>
+            <div class="msg-thread-time">Ayer</div>
+          </div>
+        </div>
+        <div class="chat-panel">
+          <div id="thread-doc" class="thread-content" style="display:flex;flex-direction:column;height:100%;">
+            <div class="chat-header">
+              <div class="chat-avatar">VR</div>
+              <div>
+                <div class="chat-name">Dra. Valentina Ríos</div>
+                <div class="chat-status">● Disponible</div>
+              </div>
+            </div>
+            <div class="chat-messages" id="chat-doc-msgs">
+              <div class="bubble-wrap">
+                <div class="bubble-avatar" style="background:var(--teal-50);color:var(--teal-600);">VR</div>
+                <div>
+                  <div class="bubble received">¡Hola Lucía! Te escribo para avisarte que subí las fotos pre y post del tratamiento de relleno labial al portal. Quedaron muy bien — el resultado es exactamente lo que buscábamos. 🎉</div>
+                  <div class="bubble-time">Hoy · 09:14 hs</div>
+                </div>
+              </div>
+              <div class="bubble-wrap">
+                <div class="bubble-avatar" style="background:var(--teal-50);color:var(--teal-600);">VR</div>
+                <div>
+                  <div class="bubble received">Para el próximo turno del 12 de junio, recordá evitar alcohol y antiinflamatorios 48 hs antes del botox.</div>
+                  <div class="bubble-time">Hoy · 09:15 hs</div>
+                </div>
+              </div>
+              <div class="bubble-wrap sent">
+                <div class="bubble-avatar" style="background:var(--gray-200);color:var(--gray-600);">LM</div>
+                <div>
+                  <div class="bubble sent">¡Muchísimas gracias, Dra. Ríos! Me encantó el resultado. Ya veo las fotos y lo tengo en cuenta para el turno.</div>
+                  <div class="bubble-time">Hoy · 10:02 hs</div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-bar">
+              <textarea class="chat-input" id="chat-input-doc" placeholder="Escribí tu mensaje..." rows="1" onkeydown="handleChatKey(event, 'chat-doc-msgs', 'chat-input-doc')"></textarea>
+              <button class="chat-send" onclick="sendMessage('chat-doc-msgs', 'chat-input-doc')">➤</button>
+            </div>
+          </div>
+          <div id="thread-rec" class="thread-content" style="display:none;flex-direction:column;height:100%;">
+            <div class="chat-header">
+              <div class="chat-avatar" style="background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-200);">RE</div>
+              <div>
+                <div class="chat-name">Recepción</div>
+                <div class="chat-status" style="color:var(--gray-400);">Atiende de lun a vie 9-18hs · 11 5555-0198</div>
+              </div>
+            </div>
+            <div class="chat-messages">
+              <div class="bubble-wrap">
+                <div class="bubble-avatar" style="background:var(--gray-100);color:var(--gray-600);">RE</div>
+                <div>
+                  <div class="bubble received">Hola Lucía, le recordamos que tiene turno el miércoles 12 de junio a las 10:00 hs con la Dra. Valentina Ríos. Por favor confirme asistencia o avísenos si necesita cambiar la fecha.</div>
+                  <div class="bubble-time">Ayer · 15:30 hs</div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-bar">
+              <textarea class="chat-input" id="chat-input-rec" placeholder="Escribí tu mensaje..." rows="1" onkeydown="handleChatKey(event, 'thread-rec-msgs', 'chat-input-rec')"></textarea>
+              <button class="chat-send" onclick="showToast('Mensaje enviado')">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal Turno -->
+<div id="modal-turno" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Solicitar turno</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-turno').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div class="field-group">
+        <label>Médico</label>
+        <select>
+          <option>Dra. Valentina Ríos</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Tratamiento</label>
+        <select>
+          <option>Botox</option>
+          <option>Relleno labial</option>
+          <option>Rinomodelación</option>
+          <option>Rinolips</option>
+          <option>HarmonyCa</option>
+          <option>Ojeras</option>
+          <option>Mentón</option>
+          <option>Full Face</option>
+          <option>Endolift</option>
+          <option>Contorno facial</option>
+          <option>Consulta inicial</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Fecha</label>
+        <input type="date" style="background:var(--gray-50);">
+      </div>
+      <div class="field-group">
+        <label>Horario preferido</label>
+        <select>
+          <option>Mañana (9:00 - 13:00)</option>
+          <option>Tarde (14:00 - 18:00)</option>
+        </select>
+      </div>
+      <div class="field-group full">
+        <label>Observaciones (opcional)</label>
+        <textarea placeholder="Contanos brevemente qué resultado estás buscando..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="document.getElementById('modal-turno').classList.remove('open')">Cancelar</button>
+      <button class="btn-teal" onclick="requestTurno()">Solicitar turno</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+  if (sessionStorage.getItem('md_demo_estetica') !== 'ok') {
+    window.location.replace('login.html');
+  }
+
+  function doLogout() {
+    sessionStorage.removeItem('md_demo_estetica');
+    window.location.href = 'login.html';
+  }
+
+  function goTo(pageId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    btn.classList.add('active');
+    document.querySelector('.main-content').scrollTop = 0;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function requestTurno() {
+    document.getElementById('modal-turno').classList.remove('open');
+    showToast('✓ Turno solicitado. Te confirmaremos a la brevedad.');
+  }
+
+  function selectThread(el, threadId) {
+    document.querySelectorAll('.msg-thread-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.thread-content').forEach(t => t.style.display = 'none');
+    const thread = document.getElementById(threadId);
+    thread.style.display = 'flex';
+    el.querySelector('.unread-dot')?.remove();
+  }
+
+  function sendMessage(containerId, inputId) {
+    const input = document.getElementById(inputId);
+    const text = input.value.trim();
+    if (!text) return;
+    const container = document.getElementById(containerId);
+    const wrap = document.createElement('div');
+    wrap.className = 'bubble-wrap sent';
+    wrap.innerHTML = `
+      <div class="bubble-avatar" style="background:var(--gray-200);color:var(--gray-600);">LM</div>
+      <div>
+        <div class="bubble sent">${text}</div>
+        <div class="bubble-time">Ahora</div>
+      </div>`;
+    container.appendChild(wrap);
+    container.scrollTop = container.scrollHeight;
+    input.value = '';
+    input.style.height = 'auto';
+  }
+
+  function handleChatKey(e, containerId, inputId) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(containerId, inputId);
+    }
+  }
+
+  document.getElementById('modal-turno').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+</script>
+
+<style>
+  .md-back{position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.9);color:#fff;font:500 12px/1 -apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  @media (max-width:768px){.md-back{bottom:78px;left:12px;padding:8px 12px;font-size:11px}}
+</style>
+<a href="../" class="md-back" aria-label="Volver al portafolio de MattDesigns">← MattDesigns</a>
+</body>
+</html>
