@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Departamentos en venta en CABA | Inmobiliaria Cielo Propiedades</title>
 <meta name="title" content="Departamentos en venta en CABA | Inmobiliaria Cielo Propiedades">
 <meta name="description" content="¿Buscás departamentos en venta en CABA? Cielo Propiedades te acompaña en Palermo, Belgrano, Recoleta, Caballito y Puerto Madero. Tasación gratuita en 48 h.">
@@ -39,7 +39,7 @@
 <meta name="twitter:image" content="https://mattdesigns.com/inmobiliaria/assets/og-inmobiliaria.jpg">
 
 <!-- ═══ PERFORMANCE ══════════════════════════════════════ -->
-<link rel="preload" as="image" href="assets/hero-bsas-aerea.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-bsas-aerea.jpg" imagesrcset="assets/hero-bsas-aerea-900.jpg 900w, assets/hero-bsas-aerea.jpg 2200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -411,7 +411,7 @@ ul,ol{list-style:none}
 .search-card{background:#fff;border:1px solid rgba(11,37,48,.06);border-radius:22px;box-shadow:var(--shadow-md);padding:22px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px 18px;align-items:end}
 .search-field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .search-field label{font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.search-field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.74rem 2.3rem .74rem .9rem;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2530' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .85rem center / 12px;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
+.search-field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.74rem 2.3rem .74rem .9rem;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2530' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .85rem center / 12px;-webkit-appearance:none;appearance:none;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
 .search-field select:hover{border-color:var(--teal)}
 .search-field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,132,155,.18)}
 .btn-search{height:47px;padding:.8rem 1.5rem;white-space:nowrap}
@@ -515,6 +515,7 @@ ul,ol{list-style:none}
 .field.full{grid-column:1 / -1}
 .field label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.76rem .9rem;font:inherit;font-size:.92rem;color:var(--ink);background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+.field select{-webkit-appearance:none;appearance:none;padding-right:2.3rem;background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2530' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center / 12px}
 .field input::placeholder{color:#8FA6AF}
 .field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,132,155,.18)}
 .field [aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 3px rgba(206,17,38,.12)}
@@ -686,6 +687,89 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
 @media (max-width:380px){
   .brand-text small{display:none}
 }
+/* ── Táctil: evita :hover pegados tras el tap ────────── */
+a,button,summary,select,input{-webkit-tap-highlight-color:transparent}
+.demo-notice{transition:transform .3s ease}
+@media (hover:none){
+  .btn:hover,.btn-hero:hover,.chip:hover,.prop-card:hover,.feature:hover,.barrio-card:hover,.dialog-close:hover{transform:none}
+  .btn-primary:hover{background:var(--red)}
+  .btn-dark:hover{background:var(--petrol)}
+  .btn-outline:hover{border-color:var(--line-strong);color:var(--ink);background:#fff}
+  .btn-ghost-light:hover{background:transparent;border-color:rgba(255,255,255,.55)}
+  .btn-hero-primary:hover{background:var(--red)}
+  .btn-hero-ghost:hover{background:transparent;border-color:rgba(255,255,255,.62)}
+  .chip:not(.is-active):hover{border-color:var(--line-strong);color:var(--ink-soft)}
+  .prop-card:hover{box-shadow:var(--shadow-sm)}
+  .prop-card:hover .prop-media img{transform:none}
+  .feature:hover{background:var(--paper);border-color:var(--line);box-shadow:none}
+  .barrio-card:hover{border-color:var(--line);box-shadow:none}
+  .barrio-card.is-cta:hover{border-color:transparent}
+  .nav-links a:hover{color:rgba(255,255,255,.86)}
+  .nav-links a:hover::after{transform:scaleX(0)}
+}
+
+/* ── Optimización para celulares ─────────────────────── */
+@media (max-width:760px){
+  /* El aviso de demo se aparta al scrollear: devuelve alto de pantalla */
+  html.is-notice-hidden .demo-notice{transform:translateY(-102%)}
+  html.is-notice-hidden .site-header,html.is-notice-hidden .mobile-menu{top:0}
+  html.is-notice-hidden{scroll-padding-top:calc(var(--header-h) + 16px)}
+  .demo-notice-close{position:relative}
+  .demo-notice-close::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+  .container,.header-inner{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+  /* Hero compacto: la primera pantalla deja ver el buscador */
+  .hero{min-height:auto;padding:calc(var(--header-h) + 44px) 18px 112px}
+  .hero h1{margin-top:1.1rem}
+  .hero-sub{margin-top:1rem;font-size:1rem}
+  .hero-actions{margin-top:1.5rem}
+  .search-band{margin-top:-58px}
+  /* Campos a 16px: evita el zoom automático de iOS al enfocar */
+  .search-field select,.field input,.field select{font-size:1rem}
+  .field input{padding:.8rem .9rem}
+  /* Áreas táctiles de 44px */
+  .brand{min-height:44px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px .35rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1.05rem;scroll-snap-align:start}
+  .btn-sm{min-height:44px}
+  .mobile-cta .btn{min-height:46px;padding:.95rem .6rem}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  /* Ficha de propiedad: hoja inferior, cierre y botones grandes */
+  .prop-dialog{width:100%;max-width:100%;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0;overscroll-behavior:contain}
+  .prop-dialog[open]{animation:sheetUp .3s ease}
+  @keyframes sheetUp{from{opacity:.6;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .dialog-media{aspect-ratio:16/9}
+  .dialog-close{width:44px;height:44px;top:10px;right:10px}
+  .dialog-body{padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+  .dialog-actions .btn{flex:1 1 100%;min-height:46px}
+  /* Menú móvil */
+  .mobile-menu{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  /* Enlaces del pie más fáciles de tocar */
+  .site-footer ul{gap:0}
+  .site-footer nav a,.site-footer li a{display:inline-flex;align-items:center;min-height:44px}
+  .footer-social{gap:18px;margin-top:.4rem}
+  .footer-social a{display:inline-flex;align-items:center;min-height:44px}
+  .credits summary{min-height:44px;padding:.7rem 0}
+  .contact-list b a{display:inline-flex;align-items:center;min-height:44px;margin:-11px 0}
+  /* Etiquetas y textos de apoyo, un poco más grandes */
+  .kicker{font-size:.75rem}
+  .search-field label,.field label{font-size:.74rem;letter-spacing:.12em}
+  .hero-pill{font-size:.68rem;letter-spacing:.14em}
+  .prop-badge{font-size:.7rem;letter-spacing:.1em}
+  .prop-loc{font-size:.75rem;letter-spacing:.12em}
+  .prop-tags span{font-size:.78rem}
+  .barrio-card em{font-size:.74rem}
+  .mini-avatar{font-size:.72rem}
+  .review small{font-size:.8rem}
+  .form-privacy,.dialog-note,.contact-note{font-size:.78rem}
+  .credits ul,.site-footer h4{font-size:.76rem}
+  .brand-text small{font-size:.68rem;letter-spacing:.24em}
+  .contact-card h3{font-size:.75rem}
+  .about-float span{font-size:.78rem}
+}
+@media (max-width:560px){
+  .props-cta .btn,.about-actions .btn,.faq-aside .btn,.empty-state-actions .btn{width:100%}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -788,7 +872,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
 <!-- ═══ HERO ═════════════════════════════════════════════ -->
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="hero-media">
-    <img src="assets/hero-bsas-aerea.jpg" alt="Vista aérea de Buenos Aires con el Obelisco y la Avenida 9 de Julio" width="2200" height="1464" fetchpriority="high" decoding="async">
+    <img src="assets/hero-bsas-aerea.jpg" srcset="assets/hero-bsas-aerea-900.jpg 900w, assets/hero-bsas-aerea.jpg 2200w" sizes="100vw" alt="Vista aérea de Buenos Aires con el Obelisco y la Avenida 9 de Julio" width="2200" height="1464" fetchpriority="high" decoding="async">
   </div>
   <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-content">
@@ -882,7 +966,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
       <!-- p1 -->
       <article class="prop-card reveal" data-id="p1" data-barrio="palermo" data-ambientes="3" data-precio="185000">
         <div class="prop-media">
-          <img src="assets/prop-palermo.jpg" alt="Edificio de departamentos en venta en Palermo, Buenos Aires" width="1280" height="720" loading="lazy" decoding="async">
+          <img src="assets/prop-palermo.jpg" srcset="assets/prop-palermo-800.jpg 800w, assets/prop-palermo.jpg 1280w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:980px) calc(50vw - 28px), 380px" alt="Edificio de departamentos en venta en Palermo, Buenos Aires" width="1280" height="720" loading="lazy" decoding="async">
           <span class="prop-badge is-red">Oportunidad</span>
           <span class="prop-price">USD 185.000</span>
         </div>
@@ -906,7 +990,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
       <!-- p2 -->
       <article class="prop-card reveal" data-id="p2" data-barrio="puerto-madero" data-ambientes="4" data-precio="690000" data-delay="1">
         <div class="prop-media">
-          <img src="assets/prop-puerto-madero.jpg" alt="Torres y edificios modernos de Puerto Madero, Buenos Aires" width="1280" height="1009" loading="lazy" decoding="async">
+          <img src="assets/prop-puerto-madero.jpg" srcset="assets/prop-puerto-madero-800.jpg 800w, assets/prop-puerto-madero.jpg 1280w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:980px) calc(50vw - 28px), 380px" alt="Torres y edificios modernos de Puerto Madero, Buenos Aires" width="1280" height="1009" loading="lazy" decoding="async">
           <span class="prop-badge">Exclusivo</span>
           <span class="prop-price">USD 690.000</span>
         </div>
@@ -930,7 +1014,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
       <!-- p3 -->
       <article class="prop-card reveal" data-id="p3" data-barrio="recoleta" data-ambientes="2" data-precio="145000" data-delay="2">
         <div class="prop-media">
-          <img src="assets/prop-recoleta.jpg" alt="Recoleta, Buenos Aires — departamento en venta" width="1280" height="959" loading="lazy" decoding="async">
+          <img src="assets/prop-recoleta.jpg" srcset="assets/prop-recoleta-800.jpg 800w, assets/prop-recoleta.jpg 1280w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:980px) calc(50vw - 28px), 380px" alt="Recoleta, Buenos Aires — departamento en venta" width="1280" height="959" loading="lazy" decoding="async">
           <span class="prop-badge">A estrenar</span>
           <span class="prop-price">USD 145.000</span>
         </div>
@@ -954,7 +1038,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
       <!-- p4 -->
       <article class="prop-card reveal" data-id="p4" data-barrio="belgrano" data-ambientes="3" data-precio="210000">
         <div class="prop-media">
-          <img src="assets/prop-belgrano.jpg" alt="Belgrano, Buenos Aires — departamento en venta" width="1280" height="851" loading="lazy" decoding="async">
+          <img src="assets/prop-belgrano.jpg" srcset="assets/prop-belgrano-800.jpg 800w, assets/prop-belgrano.jpg 1280w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:980px) calc(50vw - 28px), 380px" alt="Belgrano, Buenos Aires — departamento en venta" width="1280" height="851" loading="lazy" decoding="async">
           <span class="prop-badge">Con cochera</span>
           <span class="prop-price">USD 210.000</span>
         </div>
@@ -978,7 +1062,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
       <!-- p5 -->
       <article class="prop-card reveal" data-id="p5" data-barrio="caballito" data-ambientes="3" data-precio="132000" data-delay="1">
         <div class="prop-media">
-          <img src="assets/prop-caballito.jpg" alt="Caballito, Buenos Aires — departamento en venta" width="1280" height="720" loading="lazy" decoding="async">
+          <img src="assets/prop-caballito.jpg" srcset="assets/prop-caballito-800.jpg 800w, assets/prop-caballito.jpg 1280w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:980px) calc(50vw - 28px), 380px" alt="Caballito, Buenos Aires — departamento en venta" width="1280" height="720" loading="lazy" decoding="async">
           <span class="prop-badge is-red">Mejor precio</span>
           <span class="prop-price">USD 132.000</span>
         </div>
@@ -1002,7 +1086,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
       <!-- p6 -->
       <article class="prop-card reveal" data-id="p6" data-barrio="palermo" data-ambientes="2" data-precio="159000" data-delay="2">
         <div class="prop-media">
-          <img src="assets/prop-palermo-hollywood.jpg" alt="Palermo Hollywood, Buenos Aires — departamento en venta" width="1280" height="673" loading="lazy" decoding="async">
+          <img src="assets/prop-palermo-hollywood.jpg" srcset="assets/prop-palermo-hollywood-800.jpg 800w, assets/prop-palermo-hollywood.jpg 1280w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:980px) calc(50vw - 28px), 380px" alt="Palermo Hollywood, Buenos Aires — departamento en venta" width="1280" height="673" loading="lazy" decoding="async">
           <span class="prop-badge">Últimas unidades</span>
           <span class="prop-price">USD 159.000</span>
         </div>
@@ -1087,7 +1171,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
           <div class="form-grid">
             <div class="field">
               <label for="t-nombre">Nombre y apellido</label>
-              <input id="t-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Malena Ruiz" required aria-describedby="e-nombre">
+              <input id="t-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" placeholder="Ej.: Malena Ruiz" required aria-describedby="e-nombre">
               <p class="field-error" id="e-nombre">Ingresá tu nombre y apellido.</p>
             </div>
             <div class="field">
@@ -1122,7 +1206,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
             </div>
             <div class="field full">
               <label for="t-email">Email (opcional)</label>
-              <input id="t-email" name="email" type="email" autocomplete="email" placeholder="vos@email.com">
+              <input id="t-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="vos@email.com">
             </div>
           </div>
           <button class="btn btn-primary form-submit" type="submit">Quiero mi tasación gratis</button>
@@ -1144,7 +1228,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
   <div class="container">
     <div class="about-grid">
       <div class="about-media reveal">
-        <img src="assets/prop-interior.jpg" alt="Living luminoso de un departamento en venta en Buenos Aires" width="1280" height="854" loading="lazy" decoding="async">
+        <img src="assets/prop-interior.jpg" srcset="assets/prop-interior-800.jpg 800w, assets/prop-interior.jpg 1280w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:980px) 620px, 560px" alt="Living luminoso de un departamento en venta en Buenos Aires" width="1280" height="854" loading="lazy" decoding="async">
         <div class="about-float">
           <b>+1.200</b>
           <span>operaciones cerradas<br>desde 2010</span>
@@ -1461,6 +1545,8 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
   function onScroll(){
     var y = window.scrollY || window.pageYOffset;
     header.classList.toggle('is-scrolled', y > 24);
+    /* En móvil el aviso de demo se aparta al scrollear (ver CSS) */
+    document.documentElement.classList.toggle('is-notice-hidden', y > 180);
     if (mobileCta) mobileCta.classList.toggle('is-visible', y > Math.max(420, window.innerHeight * 0.62));
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -1643,10 +1729,12 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
     var p = PROPS[id];
     if (!p) return;
     var img = $('#dlgImg');
-    img.src = p.img;
     img.alt = p.alt;
     img.width = p.w;
     img.height = p.h;
+    img.sizes = '(max-width:760px) 100vw, 720px';
+    img.srcset = p.img.replace('.jpg', '-800.jpg') + ' 800w, ' + p.img + ' 1280w';
+    img.src = p.img;
     $('#dlgLoc').textContent = p.loc;
     $('#dlgTitle').textContent = p.title;
     $('#dlgPrice').textContent = p.price;
@@ -1667,6 +1755,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
     $('#dlgWa').href = p.wa;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    dialog.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
 
