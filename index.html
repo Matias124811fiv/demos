@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MattDesigns — Diseño web que hace crecer tu negocio</title>
-<meta name="description" content="Portafolio de MattDesigns: cuatro sitios web demostrativos para odontología, medicina estética, estudio jurídico y kinesiología. Diseño moderno, responsive y pensado para convertir.">
+<meta name="description" content="Portafolio de MattDesigns: cinco sitios web demostrativos para odontología, medicina estética, estudio jurídico, kinesiología e inmobiliaria. Diseño moderno, responsive y pensado para convertir.">
 <meta name="theme-color" content="#12BDB2">
 <meta name="author" content="MattDesigns">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattdesigns.com/">
 <meta property="og:title" content="MattDesigns — Diseño web que hace crecer tu negocio">
-<meta property="og:description" content="Cuatro demos completas y navegables: odontología, medicina estética, estudio jurídico y kinesiología.">
+<meta property="og:description" content="Cinco demos completas y navegables: odontología, medicina estética, estudio jurídico, kinesiología e inmobiliaria.">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -550,6 +550,18 @@
   .demo-card[data-accent="estetica"] { --accent: #5F7150; }
   .demo-card[data-accent="abogado"] { --accent: #A87C1F; }
   .demo-card[data-accent="kinesio"] { --accent: #3F6B34; }
+  .demo-card[data-accent="inmobiliaria"] { --accent: #0F6B80; }
+
+  /* ── quinta demo: tarjeta ancha para cerrar la grilla ── */
+  .demo-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 4px clamp(22px, 3vw, 38px);
+    align-items: center;
+  }
+  .demo-card:last-child:nth-child(odd) .demo-body { padding: 4px 12px 4px 0; }
+  .demo-card:last-child:nth-child(odd) .demo-actions { margin-top: 0; padding-top: 24px; }
 
   .demo-hint {
     display: flex;
@@ -757,6 +769,8 @@
   /* ── RESPONSIVE ─────────────────────────────────────── */
   @media (max-width: 980px) {
     .demos-grid { grid-template-columns: 1fr; }
+    .demo-card:last-child:nth-child(odd) { display: flex; }
+    .demo-card:last-child:nth-child(odd) .demo-body { padding: 18px 7px 0; }
     .contact-card { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
   }
@@ -812,7 +826,7 @@
 <div class="ambient" aria-hidden="true"></div>
 
 <p class="topbar">
-  <span class="topbar-inner"><b aria-hidden="true">★</b> Portafolio 2026 · 4 demos navegables <b aria-hidden="true">★</b></span>
+  <span class="topbar-inner"><b aria-hidden="true">★</b> Portafolio 2026 · 5 demos navegables <b aria-hidden="true">★</b></span>
 </p>
 
 <header class="site-header">
@@ -840,12 +854,12 @@
   <!-- ══ HERO ═════════════════════════════════════════════ -->
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <span class="eyebrow"><i aria-hidden="true"></i> Portafolio 2026 · 4 demos</span>
+      <span class="eyebrow"><i aria-hidden="true"></i> Portafolio 2026 · 5 demos</span>
       <h1 id="hero-title">Diseño web que <em>hace crecer</em> tu negocio.</h1>
-      <p class="hero-sub">Bienvenido a MattDesigns. Acá vas a encontrar cuatro demos completas y navegables, pensadas para rubros distintos. Entrá a cada una y mirá cómo se vería tu negocio online: diseño a medida, velocidad, mobile-first y una experiencia creada para convertir visitas en clientes.</p>
+      <p class="hero-sub">Bienvenido a MattDesigns. Acá vas a encontrar cinco demos completas y navegables, pensadas para rubros distintos. Entrá a cada una y mirá cómo se vería tu negocio online: diseño a medida, velocidad, mobile-first y una experiencia creada para convertir visitas en clientes.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#demos">
-          Explorar las 4 demos
+          Explorar las 5 demos
           <span class="btn-ico" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </span>
@@ -951,6 +965,27 @@
           </div>
         </div>
       </a>
+
+      <a class="demo-card reveal" data-accent="inmobiliaria" style="--d:.05s" href="inmobiliaria/index.html" target="_blank" rel="noopener" aria-labelledby="demo-inmobiliaria-title">
+        <div class="demo-preview">
+          <span class="demo-tag">Tasación + buscador</span>
+          <img class="demo-shot" src="assets/inmobiliaria.png" alt="Vista previa del sitio de inmobiliaria" width="1600" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="demo-body">
+          <div class="demo-heading"><span class="demo-index">05</span><h3 id="demo-inmobiliaria-title">Inmobiliaria</h3></div>
+          <p class="demo-sub">Cielo Propiedades · Palermo, CABA</p>
+          <p class="demo-desc">Sitio para inmobiliaria boutique con buscador de propiedades por barrio, fichas con galería, tasación sin cargo y contacto directo por WhatsApp.</p>
+          <ul class="demo-features">
+            <li>Buscador con filtros</li>
+            <li>Fichas + galería</li>
+            <li>Tasación online</li>
+          </ul>
+          <div class="demo-actions">
+            <span class="demo-folder">/inmobiliaria</span>
+            <span class="demo-open">Abrir demo <b aria-hidden="true">↗</b></span>
+          </div>
+        </div>
+      </a>
     </div>
 
     <aside class="demo-hint reveal">
@@ -1031,6 +1066,7 @@
           <li><a href="estetica/index.html" target="_blank" rel="noopener">Medicina estética</a></li>
           <li><a href="abogado/index.html" target="_blank" rel="noopener">Estudio jurídico</a></li>
           <li><a href="kinesiologia/index.html" target="_blank" rel="noopener">Kinesiología</a></li>
+          <li><a href="inmobiliaria/index.html" target="_blank" rel="noopener">Inmobiliaria</a></li>
         </ul>
       </div>
 
@@ -1049,7 +1085,7 @@
           <li><a href="mailto:hello@mattdesigns.dev">hello@mattdesigns.dev</a></li>
           <li><a href="https://wa.me/5491172444566?text=Hola%20Matt!%20Vi%20las%20demos%20y%20quiero%20consultarte%20por%20un%20sitio%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp · 11 7244-4566</a></li>
           <li><a href="mailto:hello@mattdesigns.dev?subject=Quiero%20un%20sitio%20web%20con%20MattDesigns">Pedir presupuesto</a></li>
-          <li><a href="#demos">Ver las 4 demos</a></li>
+          <li><a href="#demos">Ver las 5 demos</a></li>
         </ul>
       </div>
     </div>

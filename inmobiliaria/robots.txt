@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /inmobiliaria/
+Allow: /inmobiliaria/index.html
+Disallow: /.claude/
+
+Sitemap: https://mattdesigns.com/inmobiliaria/sitemap.xml
