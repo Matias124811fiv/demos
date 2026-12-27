@@ -4,7 +4,7 @@
   "description": "Kinesiología y rehabilitación en Palermo, CABA. Turnos por WhatsApp y atención de obras sociales.",
   "lang": "es-AR",
   "dir": "ltr",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

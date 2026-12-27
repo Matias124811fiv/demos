@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /carlosfernandez/
+Disallow: /.claude/
+
+Sitemap: https://mattdesigns.dev/carlosfernandez/sitemap.xml
