@@ -18,7 +18,7 @@ window.PROPIEDADES = [
   },
   {
     id: 'p2', tipo: 'Departamento', operacion: 'venta', barrio: 'Liniers', barrio_slug: 'liniers',
-    destacada: true,
+    destacada: false,
     direccion: 'Madero 100', precio: 70000, moneda: 'USD', expensas: 240000,
     ambientes: 3, dormitorios: 2, banios: 1, m2: 58, antiguedad: 48,
     apto_credito: true, cochera: false,
@@ -104,7 +104,7 @@ window.PROPIEDADES = [
   /* ── Alquileres (fotos/alquiler) ── */
   {
     id: 'a1', tipo: 'Departamento', operacion: 'alquiler', barrio: 'Liniers', barrio_slug: 'liniers',
-    destacada: true,
+    destacada: false,
     precio: 400000, moneda: 'ARS', expensas: null,
     ambientes: 2, dormitorios: null, banios: null, m2: null, antiguedad: null,
     apto_credito: false, cochera: false,
@@ -164,7 +164,7 @@ window.PROPIEDADES = [
   },
   {
     id: 'a6', tipo: 'Galpón', operacion: 'alquiler', barrio: 'Villa Santa Rita', barrio_slug: 'villa-santa-rita',
-    destacada: true,
+    destacada: false,
     precio: 3500, moneda: 'USD', expensas: null,
     ambientes: null, dormitorios: null, banios: null, m2: null, antiguedad: null,
     apto_credito: false, cochera: false,

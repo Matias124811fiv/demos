@@ -234,10 +234,12 @@
       card.hidden = !show;
       if (show) n++;
     });
-    countEl.textContent = n === 0
-      ? 'Sin resultados para esos filtros'
-      : 'Mostrando ' + n + (n === 1 ? ' propiedad' : ' propiedades') + ' de ' + total;
-    empty.classList.toggle('is-open', n === 0);
+    if (countEl){
+      countEl.textContent = n === 0
+        ? 'Sin resultados para esos filtros'
+        : 'Mostrando ' + plural(n, 'propiedad', 'propiedades') + (n === total ? '' : ' de ' + total);
+    }
+    if (empty) empty.classList.toggle('is-open', n === 0);
     syncChips();
     syncOps();
     escribirURL();
@@ -245,7 +247,8 @@
 
   /* Chips y select de barrio según la operación elegida */
   function pintarBarrios(){
-    var barrios = barriosDe(itemsDe(state.operacion));
+    /* En la portada (solo destacadas) el buscador lista todos los barrios del catálogo, no solo los de las 3 destacadas */
+    var barrios = barriosDe(CFG.soloDestacadas ? TODOS : itemsDe(state.operacion));
     if (chipsBox){
       var hc = '<button class="chip is-active" type="button" data-chip="todos" aria-pressed="true">Todos</button>';
       barrios.forEach(function(b){
@@ -325,12 +328,15 @@
     syncOps();
   }
 
+  /* En la portada el buscador no filtra la vitrina de 3 destacadas: solo arma la URL del listado completo */
+  function refrescar(){ if (!CFG.soloDestacadas) apply(); }
+
   if (selOperacion){
-    selOperacion.addEventListener('change', function(){ setOperacion(selOperacion.value); apply(); });
+    selOperacion.addEventListener('change', function(){ setOperacion(selOperacion.value); refrescar(); });
   }
-  selBarrio.addEventListener('change', function(){ state.barrio = selBarrio.value; apply(); });
-  selAmb.addEventListener('change', function(){ state.amb = selAmb.value; apply(); });
-  selPrecio.addEventListener('change', function(){ state.precio = selPrecio.value; apply(); });
+  selBarrio.addEventListener('change', function(){ state.barrio = selBarrio.value; refrescar(); });
+  selAmb.addEventListener('change', function(){ state.amb = selAmb.value; refrescar(); });
+  selPrecio.addEventListener('change', function(){ state.precio = selPrecio.value; refrescar(); });
 
   /* ── Buscador: en la home lleva a /propiedades; en /propiedades filtra en el lugar ── */
   function filtrosDeSelects(){
@@ -352,7 +358,7 @@
   $('#buscador').addEventListener('submit', function(e){
     e.preventDefault();
     var f = filtrosDeSelects();
-    apply();
+    refrescar();
     if (CFG.modoBuscador === 'url'){
       /* La home no tiene el listado completo: el botón lleva a la página de propiedades con los filtros en la URL */
       var q = queryDe(f);
@@ -375,6 +381,11 @@
 
   /* Los accesos por barrio (sección Barrios y footer) cambian de operación si hace falta */
   function irABarrio(slug, scroll){
+    if (CFG.soloDestacadas){
+      /* La portada lista solo 3 destacadas: el barrio se muestra en el listado completo, ya filtrado */
+      window.location.href = (CFG.urlPropiedades || 'propiedades/') + '?barrio=' + encodeURIComponent(slug);
+      return;
+    }
     var hay = itemsDe(state.operacion).some(function(it){ return txt(it.barrio_slug) === slug; });
     if (!hay){
       var otra = state.operacion === 'venta' ? 'alquiler' : 'venta';
