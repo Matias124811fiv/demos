@@ -440,7 +440,10 @@
   var dlgImg = $('#dlgImg');
   var dlgThumbs = $('#dlgThumbs');
   var dlgCount = $('#dlgCount');
+  var dlgMedia = $('.dialog-media', dialog);
   var PROPS = {};
+  var vista = { prop: null, k: 1, total: 1 };      /* foto que se está viendo en la ficha */
+  var btnAmpliar = null, btnPrevFoto = null, btnNextFoto = null;
 
   function listaDe(item){
     var out = [];
@@ -471,6 +474,11 @@
   }
   function mostrarFoto(p, k, total){
     if (!dlgImg) return;
+    vista.prop = p; vista.k = k; vista.total = total;
+    if (btnPrevFoto){
+      btnPrevFoto.hidden = total <= 1;
+      btnNextFoto.hidden = total <= 1;
+    }
     dlgImg.alt = p.alt + (total > 1 ? ' — foto ' + k + ' de ' + total : '');
     if (p.w && p.h){ dlgImg.width = p.w; dlgImg.height = p.h; }
     else { dlgImg.removeAttribute('width'); dlgImg.removeAttribute('height'); }
@@ -485,6 +493,54 @@
         if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       });
     }
+  }
+
+  /* ── Controles de la galería en la ficha: ampliar y pasar de foto (se crean acá para que las dos páginas queden iguales) ── */
+  function botonNav(clase, etiqueta, d){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'media-nav ' + clase;
+    b.setAttribute('aria-label', etiqueta);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    return b;
+  }
+  function irAFoto(k){                                  /* cambia de foto en la ficha, dando la vuelta */
+    if (!vista.prop || vista.total <= 1) return;
+    k = ((k - 1) % vista.total + vista.total) % vista.total + 1;
+    mostrarFoto(vista.prop, k, vista.total);
+  }
+  (function crearControlesFicha(){
+    if (!dlgMedia) return;
+    btnPrevFoto = botonNav('media-prev', 'Foto anterior', 'm14 6-6 6 6 6');
+    btnNextFoto = botonNav('media-next', 'Foto siguiente', 'm10 6 6 6-6 6');
+    btnAmpliar = document.createElement('button');
+    btnAmpliar.type = 'button';
+    btnAmpliar.id = 'dlgAmpliar';
+    btnAmpliar.className = 'media-expand';
+    btnAmpliar.setAttribute('aria-label', 'Ver la foto en grande');
+    btnAmpliar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg><span>Ampliar</span>';
+    btnPrevFoto.hidden = true;
+    btnNextFoto.hidden = true;
+    btnPrevFoto.addEventListener('click', function(){ irAFoto(vista.k - 1); });
+    btnNextFoto.addEventListener('click', function(){ irAFoto(vista.k + 1); });
+    btnAmpliar.addEventListener('click', function(){ abrirVisor(vista.prop, vista.k, vista.total); });
+    dlgMedia.appendChild(btnPrevFoto);
+    dlgMedia.appendChild(btnNextFoto);
+    dlgMedia.appendChild(btnAmpliar);
+  })();
+  if (dlgImg) dlgImg.addEventListener('click', function(){ abrirVisor(vista.prop, vista.k, vista.total); });
+  if (dlgMedia){
+    var giroFicha = 0;
+    dlgMedia.addEventListener('wheel', function(e){
+      if (vista.total <= 1 || e.ctrlKey || e.metaKey) return;   /* con Ctrl (o pinch) manda el zoom del navegador */
+      var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!d) return;
+      e.preventDefault();
+      var ahora = new Date().getTime();
+      if (ahora - giroFicha < 320) return;                      /* un giro de rueda = una foto */
+      giroFicha = ahora;
+      irAFoto(vista.k + (d > 0 ? 1 : -1));
+    }, { passive: false });
   }
 
   DATOS.forEach(function(item){
@@ -579,6 +635,188 @@
   dialog.addEventListener('close', function(){
     document.body.style.overflow = '';
   });
+  dialog.addEventListener('keydown', function(e){                 /* ← → también pasan fotos en la ficha */
+    if (vista.total <= 1) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); irAFoto(vista.k + 1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); irAFoto(vista.k - 1); }
+  });
+
+  /* ── Visor a pantalla completa: zoom, arrastre, teclado y rueda del mouse ── */
+  var ZOOM_MIN = 1, ZOOM_MAX = 5, PASO_ZOOM = 1.4;
+  var visor = null, visorStage = null, visorImg = null, visorCount = null, visorLevel = null;
+  var V = { prop: null, k: 1, total: 1, zoom: 1, x: 0, y: 0 };
+
+  function iconoVisor(d){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  function crearVisor(){
+    if (visor) return visor;
+    visor = document.createElement('dialog');
+    visor.className = 'viewer';
+    visor.id = 'propViewer';
+    visor.setAttribute('aria-label', 'Fotos de la propiedad en grande');
+    visor.innerHTML =
+      '<div class="viewer-stage" id="viewerStage">' +
+        '<img id="viewerImg" alt="" draggable="false">' +
+      '</div>' +
+      '<div class="viewer-top">' +
+        '<span class="viewer-count" id="viewerCount" aria-live="polite"></span>' +
+        '<button class="viewer-btn" id="viewerClose" type="button" aria-label="Cerrar visor">' + iconoVisor('M6 6l12 12M18 6 6 18') + '</button>' +
+      '</div>' +
+      '<button class="viewer-btn viewer-prev" id="viewerPrev" type="button" aria-label="Foto anterior">' + iconoVisor('m14 6-6 6 6 6') + '</button>' +
+      '<button class="viewer-btn viewer-next" id="viewerNext" type="button" aria-label="Foto siguiente">' + iconoVisor('m10 6 6 6-6 6') + '</button>' +
+      '<div class="viewer-bar">' +
+        '<button class="viewer-tool" id="viewerZoomOut" type="button" aria-label="Alejar">' + iconoVisor('M5 12h14') + '</button>' +
+        '<button class="viewer-tool viewer-level" id="viewerLevel" type="button" aria-label="Ajustar a la pantalla" title="Ajustar a la pantalla">100%</button>' +
+        '<button class="viewer-tool" id="viewerZoomIn" type="button" aria-label="Acercar">' + iconoVisor('M12 5v14M5 12h14') + '</button>' +
+      '</div>' +
+      '<p class="viewer-hint">Rueda del mouse: cambiar de foto · Ctrl + rueda: zoom · Doble clic: acercar · ← → : anterior / siguiente</p>';
+    document.body.appendChild(visor);
+
+    visorStage = $('#viewerStage', visor);
+    visorImg = $('#viewerImg', visor);
+    visorCount = $('#viewerCount', visor);
+    visorLevel = $('#viewerLevel', visor);
+
+    $('#viewerClose', visor).addEventListener('click', cerrarVisor);
+    $('#viewerPrev', visor).addEventListener('click', function(){ moverVisor(-1); });
+    $('#viewerNext', visor).addEventListener('click', function(){ moverVisor(1); });
+    $('#viewerZoomIn', visor).addEventListener('click', function(){ fijarZoom(V.zoom * PASO_ZOOM); });
+    $('#viewerZoomOut', visor).addEventListener('click', function(){ fijarZoom(V.zoom / PASO_ZOOM); });
+    visorLevel.addEventListener('click', function(){ fijarZoom(1); });
+
+    visorImg.addEventListener('dblclick', function(e){          /* doble clic: acerca en el punto tocado o vuelve a ajustar */
+      e.preventDefault();
+      if (V.zoom > 1.001) fijarZoom(1);
+      else fijarZoom(2.4, e.clientX, e.clientY);
+    });
+
+    var giroVisor = 0;
+    visor.addEventListener('wheel', function(e){
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey){                              /* Ctrl + rueda (o pinch del trackpad) = zoom */
+        fijarZoom(V.zoom * (e.deltaY < 0 ? 1.16 : 1 / 1.16), e.clientX, e.clientY);
+        return;
+      }
+      var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!d) return;
+      var ahora = new Date().getTime();
+      if (ahora - giroVisor < 320) return;                      /* un giro de rueda = una foto */
+      giroVisor = ahora;
+      moverVisor(d > 0 ? 1 : -1);
+    }, { passive: false });
+
+    visor.addEventListener('keydown', function(e){
+      var k = e.key;
+      if (k === 'ArrowRight'){ e.preventDefault(); moverVisor(1); }
+      else if (k === 'ArrowLeft'){ e.preventDefault(); moverVisor(-1); }
+      else if (k === '+' || k === '='){ e.preventDefault(); fijarZoom(V.zoom * PASO_ZOOM); }
+      else if (k === '-' || k === '_'){ e.preventDefault(); fijarZoom(V.zoom / PASO_ZOOM); }
+      else if (k === '0'){ e.preventDefault(); fijarZoom(1); }
+      else if (k === 'Escape' && typeof visor.showModal !== 'function'){ cerrarVisor(); }   /* Esc nativo: solo si el navegador no tiene dialog modal */
+    });
+
+    /* Arrastre: con zoom mueve la foto; sin zoom pasa de foto (swipe en táctil) */
+    var agarre = null;
+    visorStage.addEventListener('pointerdown', function(e){
+      if (e.button) return;
+      agarre = { x: e.clientX, y: e.clientY, x0: V.x, y0: V.y };
+      if (V.zoom > 1.001) visorStage.classList.add('is-drag');
+      if (visorStage.setPointerCapture && e.pointerId !== undefined){
+        try { visorStage.setPointerCapture(e.pointerId); } catch (err) { /* puntero ya liberado */ }
+      }
+    });
+    visorStage.addEventListener('pointermove', function(e){
+      if (!agarre || V.zoom <= 1.001) return;
+      V.x = agarre.x0 + (e.clientX - agarre.x);
+      V.y = agarre.y0 + (e.clientY - agarre.y);
+      acotar(); aplicar();
+    });
+    function soltar(e){
+      if (!agarre) return;
+      var dx = e.clientX - agarre.x, dy = e.clientY - agarre.y;
+      agarre = null;
+      visorStage.classList.remove('is-drag');
+      if (V.zoom <= 1.001 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) moverVisor(dx < 0 ? 1 : -1);
+    }
+    visorStage.addEventListener('pointerup', soltar);
+    visorStage.addEventListener('pointercancel', function(){
+      agarre = null;
+      visorStage.classList.remove('is-drag');
+    });
+
+    visor.addEventListener('close', function(){                 /* la próxima foto arranca ajustada a la pantalla */
+      V.zoom = 1; V.x = 0; V.y = 0;
+    });
+    return visor;
+  }
+
+  function acotar(){                                            /* la foto ampliada no se escapa del visor */
+    if (V.zoom <= 1.001){ V.zoom = 1; V.x = 0; V.y = 0; return; }
+    var bw = visorImg.offsetWidth, bh = visorImg.offsetHeight;
+    var sw = visorStage.clientWidth, sh = visorStage.clientHeight;
+    var mx = Math.max(0, (bw * V.zoom - sw) / 2), my = Math.max(0, (bh * V.zoom - sh) / 2);
+    if (V.x > mx) V.x = mx; else if (V.x < -mx) V.x = -mx;
+    if (V.y > my) V.y = my; else if (V.y < -my) V.y = -my;
+  }
+  function aplicar(){
+    if (!visorImg) return;
+    visorImg.style.transform = 'translate(' + V.x.toFixed(1) + 'px,' + V.y.toFixed(1) + 'px) scale(' + V.zoom.toFixed(3) + ')';
+    visorLevel.textContent = Math.round(V.zoom * 100) + '%';
+    visorStage.classList.toggle('is-zoomed', V.zoom > 1.001);
+  }
+  function fijarZoom(z, px, py){
+    z = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+    if (Math.abs(z - V.zoom) < 0.002) return;
+    if (px !== undefined && py !== undefined && V.zoom > 1.001){
+      /* mantiene bajo el puntero el mismo punto de la foto */
+      var r = visorImg.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - V.x, cy = r.top + r.height / 2 - V.y;   /* centro de la foto sin ampliar */
+      var qx = (px - cx - V.x) / V.zoom, qy = (py - cy - V.y) / V.zoom;
+      V.x = px - cx - z * qx;
+      V.y = py - cy - z * qy;
+    }
+    V.zoom = z;
+    acotar(); aplicar();
+  }
+  function precargarVecinas(k){
+    if (V.total <= 1) return;
+    [k - 1, k + 1].forEach(function(kk){
+      kk = ((kk - 1) % V.total + V.total) % V.total + 1;
+      var im = new Image();
+      im.src = fotoDe(V.prop, kk);
+    });
+  }
+  function irAVisorFoto(k){                                     /* cada cambio arranca ajustado a la pantalla */
+    if (!V.prop || !V.total) return;
+    k = ((k - 1) % V.total + V.total) % V.total + 1;
+    V.k = k; V.zoom = 1; V.x = 0; V.y = 0;
+    visorImg.src = fotoDe(V.prop, k);
+    visorImg.alt = V.prop.alt + (V.total > 1 ? ' — foto ' + k + ' de ' + V.total : '');
+    visorCount.textContent = V.total > 1 ? k + ' / ' + V.total : '';
+    aplicar();
+    precargarVecinas(k);
+    if (vista.prop === V.prop) mostrarFoto(V.prop, k, V.total);  /* la ficha queda en la misma foto */
+  }
+  function moverVisor(dir){ irAVisorFoto(V.k + dir); }
+
+  function abrirVisor(p, k, total){
+    if (!p) return;
+    crearVisor();
+    V.prop = p;
+    V.total = total > 0 ? total : 1;
+    irAVisorFoto(k || 1);
+    var prev = $('#viewerPrev', visor), next = $('#viewerNext', visor);
+    if (prev) prev.hidden = V.total <= 1;
+    if (next) next.hidden = V.total <= 1;
+    if (typeof visor.showModal === 'function') visor.showModal();
+    else visor.setAttribute('open', '');
+  }
+  function cerrarVisor(){
+    if (!visor) return;
+    if (typeof visor.close === 'function') visor.close();
+    else visor.removeAttribute('open');
+  }
 
   /* ── API pública (la usa el script propio de cada página) ── */
   window.PROPS = {
@@ -593,6 +831,7 @@
     setOperacion: setOperacion,
     apply: apply,
     openProp: openProp,
-    closeProp: closeProp
+    closeProp: closeProp,
+    abrirVisor: abrirVisor
   };
 })();
