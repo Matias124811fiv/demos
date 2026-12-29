@@ -54,9 +54,9 @@ ul,ol{list-style:none}
 /* Alto de los edificios: crece con el ancho de pantalla (38 → 44 px) para no chocar con el logo */
 .header-skyline img{position:relative;flex:none;height:clamp(38px,calc(38px + (100vw - 1460px)*.0328),44px);width:auto;margin-bottom:4px}
 .header-skyline img.is-right{transform:scaleX(-1)}
-/* ── Logotipo: escudo BOSICH / BIENES RAÍCES (SVG) ───────────── */
+/* ── Logotipo: escudo cuadrado BOSICH / BIENES RAÍCES (PNG) ──── */
 .brand{display:inline-flex;align-items:center;color:#fff;font-size:1.6rem;line-height:1}
-.brand-logo{display:block;width:auto;height:clamp(34px,1.7em,46px)}
+.brand-logo{display:block;width:auto;height:56px}
 .nav{margin-left:auto}
 .nav-links{display:flex;align-items:center;gap:32px}
 .nav-links a{position:relative;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.92);padding:.52rem 0;transition:color .2s ease}
@@ -395,7 +395,7 @@ ul,ol{list-style:none}
 .site-footer{background:#000F35;color:rgba(255,255,255,.72);font-size:.88rem}
 .footer-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.15fr;gap:34px;padding:clamp(44px,6vw,64px) 0 38px}
 .footer-brand .brand{font-size:1.38rem}
-.footer-brand .brand-logo{height:44px}
+.footer-brand .brand-logo{height:64px}
 .footer-brand p{max-width:38ch;margin-top:1rem;font-size:.86rem;line-height:1.6}
 .footer-social{display:flex;gap:16px;margin-top:1rem;font-size:.8rem;font-weight:600}
 .footer-social a{color:var(--brand-light)}
@@ -435,6 +435,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
 @media (max-width:1100px){
   :root{--header-h:78px;--sky-h:26px}
   .brand{font-size:1.42rem}
+  .brand-logo{height:48px}
   .nav-links{gap:22px}
   .nav-links a{font-size:.72rem;letter-spacing:.1em}
 }
@@ -460,6 +461,7 @@ html.js .reveal[data-delay="3"]{transition-delay:.27s}
 @media (max-width:760px){
   :root{--header-h:66px;--sky-h:0px}
   .brand{font-size:1.2rem}
+  .brand-logo{height:44px}
   .header-skyline{display:none}
   .container,.header-inner{width:min(var(--container),100% - 32px)}
   .hero{padding:calc(var(--header-h) + 32px) 18px 128px}

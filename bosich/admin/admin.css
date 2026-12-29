@@ -60,9 +60,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .login{min-height:100vh;display:grid;place-items:center;padding:34px 18px;background:var(--sky)}
 .login-inner{width:min(432px,100%);display:grid;gap:26px;justify-items:center}
 
-/* ── Marca: logo Bosich · Bienes Raíces (SVG) ────────── */
-.brand-logo{display:block;width:auto;height:40px}
-.logo-login{height:clamp(56px,12vw,76px)}
+/* ── Marca: escudo Bosich · Bienes Raíces (PNG) ──────── */
+.brand-logo{display:block;width:auto;height:60px}
+.logo-login{height:clamp(96px,22vw,120px)}
 .login-card{width:100%;display:grid;gap:14px;background:#fff;border-radius:22px;padding:clamp(22px,4vw,32px);box-shadow:0 40px 90px -30px rgba(0,0,0,.65)}
 .chip-panel{align-self:start;display:inline-flex;align-items:center;gap:.4rem;justify-self:start;padding:.32rem .66rem;border-radius:999px;background:var(--brand-tint);color:var(--brand-dark);font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .login-card h1{font-size:1.42rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-top:-.4rem}
@@ -274,7 +274,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .shell{grid-template-columns:1fr}
   .sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px}
   .side-brand{padding:0;gap:8px}
-  .side-brand .brand-logo{height:32px}
+  .side-brand .brand-logo{height:44px}
   .side-nav{flex:1 1 100%;display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}
   .side-link{width:auto;white-space:nowrap;padding:.6rem .85rem;font-size:.8rem}
   .side-foot{flex:1 1 auto;margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0}
