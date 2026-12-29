@@ -93,7 +93,8 @@
       "logo": "https://www.mattdesigns.dev/bosich/assets/logo.svg",
       "image": [
         "https://www.mattdesigns.dev/bosich/assets/og-inmobiliaria.png",
-        "https://www.mattdesigns.dev/bosich/assets/hero-bsas-aerea.jpg"
+        "https://www.mattdesigns.dev/bosich/assets/hero-bsas-aerea.jpg",
+        "https://www.mattdesigns.dev/bosich/assets/oficina-bosich.jpg"
       ],
       "telephone": ["+541146430108", "+541146428654"],
       "email": "hola@bosichbienesraices.com.ar",
@@ -284,7 +285,7 @@
 </script>
 
 <!-- ═══ ESTILOS ══════════════════════════════════════════ -->
-<link rel="stylesheet" href="assets/site.css?v=20261229c">
+<link rel="stylesheet" href="assets/site.css?v=20261229d">
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
@@ -313,8 +314,8 @@
 <!-- ═══ HEADER FIJO ══════════════════════════════════════ -->
 <header class="site-header fixed" id="cabecera">
   <div class="header-inner">
-    <a class="brand" href="#inicio">
-      <span class="wordmark"><b>Bosich</b><em>Bienes Raíces</em></span>
+    <a class="brand" href="#inicio" aria-label="Bosich Bienes Raíces — volver al inicio">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="173" height="86" decoding="async">
     </a>
     <nav class="nav" aria-label="Navegación principal">
       <ul class="nav-links">
@@ -341,8 +342,8 @@
 <!-- ═══ MENÚ MÓVIL ═══════════════════════════════════════ -->
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <div class="mobile-menu-top">
-    <a class="brand" href="#inicio" data-menu-link>
-      <span class="wordmark"><b>Bosich</b><em>Bienes Raíces</em></span>
+    <a class="brand" href="#inicio" data-menu-link aria-label="Bosich Bienes Raíces — volver al inicio">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="173" height="86" decoding="async">
     </a>
     <button class="mobile-menu-close" id="menuClose" type="button" aria-label="Cerrar menú">&times;</button>
   </div>
@@ -578,7 +579,7 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-media reveal">
-        <img src="assets/prop-interior.jpg" srcset="assets/prop-interior-800.jpg 800w, assets/prop-interior.jpg 1280w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:980px) 620px, 560px" alt="Living luminoso de un departamento en venta en Buenos Aires" width="1280" height="854" loading="lazy" decoding="async">
+        <img src="assets/oficina-bosich.jpg" srcset="assets/oficina-bosich-560.jpg 560w, assets/oficina-bosich.jpg 820w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:980px) 620px, 560px" alt="Frente de la oficina de Bosich Bienes Raíces en Av. Lisandro de la Torre 286, Liniers" width="820" height="615" loading="lazy" decoding="async">
         <div class="about-float">
           <b>Liniers</b>
           <span>oficina sobre<br>Lisandro de la Torre 286</span>
@@ -851,7 +852,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#inicio" aria-label="Bosich Bienes Raíces — volver al inicio">
-          <span class="wordmark"><b>Bosich</b><em>Bienes Raíces</em></span>
+          <img class="brand-logo" src="assets/logo.svg" alt="" width="173" height="86" decoding="async">
         </a>
         <p>Inmobiliaria en Liniers, Mataderos y Villa Devoto. Compra, venta, alquiler, tasación y servicios jurídicos inmobiliarios. La importancia de un apellido.</p>
         <div class="footer-social">
@@ -917,9 +918,9 @@
 </div>
 <!-- ═══ CONFIGURACIÓN DE LA PÁGINA Y SCRIPTS ═════════════ -->
 <script>window.PROPS_CFG = { fotosBase: './', fotoFallback: 'assets/prop-interior.jpg', soloDestacadas: true, leerURL: false, modoBuscador: 'url', urlPropiedades: 'propiedades/' };</script>
-<script src="propiedades.js?v=20261229c"></script>
-<script src="assets/props-core.js?v=20261229c"></script>
-<script src="assets/site-ui.js?v=20261229c"></script>
+<script src="propiedades.js?v=20261229d"></script>
+<script src="assets/props-core.js?v=20261229d"></script>
+<script src="assets/site-ui.js?v=20261229d"></script>
 <script>
 (function(){
   'use strict';

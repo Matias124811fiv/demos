@@ -60,11 +60,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .login{min-height:100vh;display:grid;place-items:center;padding:34px 18px;background:var(--sky)}
 .login-inner{width:min(432px,100%);display:grid;gap:26px;justify-items:center}
 
-/* ── Marca tipográfica (Bosich · Bienes Raíces) ──────── */
-.wordmark{display:inline-flex;flex-direction:column;gap:.3em;line-height:.92;text-align:left;color:#fff}
-.wordmark b{font-family:Georgia,"Times New Roman",serif;font-size:1em;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
-.wordmark em{font-style:normal;font-size:max(.4em,8px);font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
-.login-inner .wordmark{font-size:clamp(1.9rem,6.6vw,2.5rem)}
+/* ── Marca: logo Bosich · Bienes Raíces (SVG) ────────── */
+.brand-logo{display:block;width:auto;height:40px}
+.logo-login{height:clamp(56px,12vw,76px)}
 .login-card{width:100%;display:grid;gap:14px;background:#fff;border-radius:22px;padding:clamp(22px,4vw,32px);box-shadow:0 40px 90px -30px rgba(0,0,0,.65)}
 .chip-panel{align-self:start;display:inline-flex;align-items:center;gap:.4rem;justify-self:start;padding:.32rem .66rem;border-radius:999px;background:var(--brand-tint);color:var(--brand-dark);font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .login-card h1{font-size:1.42rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-top:-.4rem}
@@ -80,8 +78,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 
 .sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:26px;padding:26px 16px 22px;background:var(--sky);color:#fff;overflow-y:auto}
 .side-brand{display:grid;gap:10px;padding:0 6px}
-.side-brand .wordmark{font-size:1.42rem}
-.side-brand .wordmark em{letter-spacing:.3em}
 .side-tag{justify-self:start;padding:.3rem .62rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .side-nav{display:grid;gap:4px}
 .side-link{display:flex;align-items:center;gap:.65rem;width:100%;padding:.8rem .9rem;border-radius:12px;font-size:.86rem;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.78);transition:background-color .2s ease,color .2s ease}
@@ -278,7 +274,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .shell{grid-template-columns:1fr}
   .sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px}
   .side-brand{padding:0;gap:8px}
-  .side-brand .wordmark{font-size:1.15rem}
+  .side-brand .brand-logo{height:32px}
   .side-nav{flex:1 1 100%;display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}
   .side-link{width:auto;white-space:nowrap;padding:.6rem .85rem;font-size:.8rem}
   .side-foot{flex:1 1 auto;margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0}
