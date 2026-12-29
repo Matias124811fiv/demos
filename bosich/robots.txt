@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /bosich/
+Disallow: /bosich/admin/
+Disallow: /.claude/
+
+Sitemap: https://www.mattdesigns.dev/bosich/sitemap.xml
