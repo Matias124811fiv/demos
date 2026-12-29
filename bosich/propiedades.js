@@ -44,9 +44,9 @@ window.PROPIEDADES = [
   { id:'179430', tipo:'Casa', operacion:'venta', barrio:'Liniers', barrio_slug:'liniers',
     direccion:'Ibarrola 6834', precio:230000, moneda:'USD', expensas:null,
     ambientes:null, dormitorios:3, banios:1, m2:230, antiguedad:50, apto_credito:true, cochera:true, destacada:false,
-    titulo:'Casa estilo Mil Casitas en dos plantas, con salida a 2 calles', badge:'Apto crédito',
+    titulo:'Casa estilo Mil Casitas en dos plantas, en Liniers', badge:'Apto crédito',
     descripcion:'En dos plantas, estilo Mil Casitas, impecable estado: en planta baja comedor, living comedor, cocina comedor y patio con parrilla con entrada de autos por pasaje; entrepiso con dormitorio y placard; planta alta con 2 dormitorios con placard y aire acondicionado.',
-    tags:['2 plantas','Parrilla','Entrada de autos'], carpeta:'fotos/venta/179430', fotos:8, w:900, h:1200 },
+    tags:['Salida a 2 calles','Parrilla','Entrada de autos'], carpeta:'fotos/venta/179430', fotos:8, w:900, h:1200 },
 
   { id:'227190', tipo:'PH', operacion:'venta', barrio:'Parque Avellaneda', barrio_slug:'parque-avellaneda',
     direccion:'Bruix 4800', precio:78000, moneda:'USD', expensas:null,
@@ -58,7 +58,7 @@ window.PROPIEDADES = [
   { id:'231692', tipo:'Departamento', operacion:'venta', barrio:'Liniers', barrio_slug:'liniers',
     direccion:'Palmar 6700', precio:110000, moneda:'USD', expensas:null,
     ambientes:3, dormitorios:2, banios:1, m2:40, antiguedad:20, apto_credito:true, cochera:false, destacada:true,
-    titulo:'Departamento de 3 ambientes al frente, sobre Av. Lisandro de la Torre', badge:'Apto crédito',
+    titulo:'Departamento de 3 ambientes al frente, en Liniers', badge:'Apto crédito',
     descripcion:'Al frente, en 3º piso, sobre Palmar y Av. Lisandro de la Torre. Muy luminoso y de bajas expensas: cocina comedor amueblada con salida a balcón corrido, hall de distribución, baño completo y 2 dormitorios con placard.',
     tags:['Al frente','Balcón corrido','Bajas expensas'], carpeta:'fotos/venta/231692', fotos:8, w:900, h:1200 },
 

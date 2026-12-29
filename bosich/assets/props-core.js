@@ -120,7 +120,7 @@
       }).join('') + '</ul>' : '') +
       (tags.length ? '<div class="prop-tags">' + tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="prop-actions">' +
-        '<a class="btn btn-primary btn-sm" href="' + esc(waDe(item)) + '" target="_blank" rel="noopener">Consultar</a>' +
+        '<a class="btn btn-primary btn-sm" href="' + esc(waDe(item)) + '" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ' + esc(altDe(item)) + (loc ? ' — ' + esc(loc) : '') + '">Consultar</a>' +
         '<button class="btn btn-outline btn-sm" type="button" data-open="' + esc(id) + '" aria-haspopup="dialog">Ver ficha</button>' +
       '</div>' +
     '</div>';
@@ -437,7 +437,7 @@
 
   /* ── Fichas de propiedad (diálogo): PROPS se arma desde window.PROPIEDADES ── */
   var dialog = $('#propDialog');
-  var dlgImg = $('#dlgImg');
+  var dlgImg = $('#dlgImg');                       /* puede no existir: ver imgFicha() */
   var dlgThumbs = $('#dlgThumbs');
   var dlgCount = $('#dlgCount');
   var dlgMedia = $('.dialog-media', dialog);
@@ -472,8 +472,21 @@
     if (!p.dir) return FOTO_FALLBACK;
     return p.dir + '/' + (k < 10 ? '0' + k : String(k)) + '.jpg';
   }
+  /* El HTML ya no trae el <img> de la ficha (antes era un GIF transparente de 1×1 en base64, que
+     ensuciaba el alt de las imágenes): se crea la primera vez que se abre una ficha, justo antes
+     de asignarle la foto y sus dimensiones, así la caja no salta. */
+  function imgFicha(){
+    if (dlgImg || !dlgMedia) return dlgImg;
+    dlgImg = document.createElement('img');
+    dlgImg.id = 'dlgImg';
+    dlgImg.alt = '';
+    dlgImg.decoding = 'async';
+    dlgImg.addEventListener('click', function(){ abrirVisor(vista.prop, vista.k, vista.total); });
+    dlgMedia.insertBefore(dlgImg, dlgMedia.firstChild);
+    return dlgImg;
+  }
   function mostrarFoto(p, k, total){
-    if (!dlgImg) return;
+    if (!imgFicha()) return;
     vista.prop = p; vista.k = k; vista.total = total;
     if (btnPrevFoto){
       btnPrevFoto.hidden = total <= 1;
