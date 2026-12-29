@@ -156,6 +156,7 @@
       return pa - pb || txt(a.id).localeCompare(txt(b.id));
     });
     if (grid){
+      grid.innerHTML = '';   /* el HTML trae las tarjetas pre-renderizadas (SEO): se reemplazan, no se duplican */
       var frag = document.createDocumentFragment();
       orden.forEach(function(item, i){ frag.appendChild(tarjetaEl(item, i)); });
       grid.appendChild(frag);

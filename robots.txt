@@ -1,0 +1,18 @@
+# ═══════════════════════════════════════════════════════════════
+# robots.txt — matt designs (raíz del dominio)
+# Los buscadores solo leen el robots.txt de la RAÍZ del dominio:
+# por eso los sitemaps de los sitios se declaran acá adentro.
+# ═══════════════════════════════════════════════════════════════
+
+User-agent: *
+Allow: /
+
+# Paneles internos y carpetas de trabajo (no indexar)
+Disallow: /bosich/admin/
+Disallow: /carlosfernandez/admin/
+Disallow: /kinesiologia-source/
+Disallow: /.claude/
+
+# Sitemaps
+Sitemap: https://www.mattdesigns.dev/sitemap.xml
+Sitemap: https://www.mattdesigns.dev/bosich/sitemap.xml
